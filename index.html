@@ -1176,6 +1176,13 @@ function vTopik(id){
     <span class="chip warn">prioritas ${stars}</span>
     ${t.src.map(s=>`<span class="chip">${s}</span>`).join("")}
   </div>
+  <div class="card tight" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <div style="flex:1;min-width:220px">
+      <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px">Penjelasan audio</div>
+      <div style="font-size:13px;color:var(--muted)">Rangkuman topik ini dalam bahasa lisan &mdash; cocok didengar sambil bersiap.</div>
+    </div>
+    <audio controls preload="none" src="audio/topic-${t.id}.mp3" style="flex:1;min-width:220px;max-width:420px"></audio>
+  </div>
   <h4>Konsep inti <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">&mdash; klik tiap poin untuk penjelasan lengkap</span></h4>
   ${t.core.every(c=>typeof c==="object")?
     t.core.map((c,i)=>`<details class="pt" ${i===0?"open":""}><summary><span class="pn">${i+1}</span>${c.h}</summary><div class="px">${c.x}</div></details>`).join("")
