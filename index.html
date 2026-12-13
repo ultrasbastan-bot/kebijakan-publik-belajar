@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Publik · Ruang Belajar Interaktif</title>
+<style>
+:root{
+  --ink:#1e232b; --muted:#5d6573; --line:#e2dccd; --paper:#fffdf8; --card:#ffffff;
+  --accent:#0e4f4a; --accent-soft:#e8f2ef; --amber:#b45309; --amber-soft:#fdf3e6;
+  --ok:#177245; --ok-soft:#e7f5ec; --bad:#b3362b; --bad-soft:#fdecea;
+  --shadow:0 1px 2px rgba(30,35,43,.06), 0 8px 24px rgba(30,35,43,.05);
+}
+body.dark{
+  --ink:#eceae4; --muted:#a3a9b4; --line:#333a44; --paper:#14171c; --card:#1b1f26;
+  --accent:#5ec8b8; --accent-soft:#15302c; --amber:#e8a55c; --amber-soft:#2c2115;
+  --ok:#63c68f; --ok-soft:#16301f; --bad:#f08478; --bad-soft:#33191a;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--paper); color:var(--ink);
+  font:15px/1.62 -apple-system,"Segoe UI",system-ui,Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:var(--accent)}
+.app{display:grid;grid-template-columns:268px 1fr;min-height:100vh}
+
+/* ---------- SIDEBAR ---------- */
+aside{
+  border-right:1px solid var(--line); background:var(--card);
+  position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px 14px 40px;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand .mark{
+  width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.5px;flex:0 0 auto;
+}
+.brand h1{font-size:14.5px;margin:0;line-height:1.25;font-weight:700}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.02em}
+.navlabel{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 8px 7px;font-weight:700}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav button{
+  display:flex;align-items:flex-start;gap:9px;padding:7px 9px;border-radius:8px;text-align:left;
+  font-size:13.4px;line-height:1.35;color:var(--ink);width:100%;transition:background .12s,color .12s;
+}
+.nav button:hover{background:var(--accent-soft)}
+.nav button.active{background:var(--accent);color:#fff}
+.nav button.active .num{color:#fff;opacity:.75}
+.nav .num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:11.5px;font-weight:700;padding-top:2px;flex:0 0 16px}
+.nav .dot{width:5px;height:5px;border-radius:50%;background:var(--amber);margin-left:auto;margin-top:6px;flex:0 0 auto}
+.progresswrap{margin:18px 6px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.progresswrap .lab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;border-radius:99px;transition:width .4s}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.mini-stats b{display:block;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ---------- MAIN ---------- */
+main{padding:0;min-width:0}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;
+  padding:11px 30px;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb, var(--paper) 88%, transparent);backdrop-filter:blur(10px);
+}
+.crumb{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb b{color:var(--ink);font-weight:600}
+.topbar .spacer{flex:1}
+.search{position:relative}
+.search input{
+  width:190px;padding:7px 11px 7px 30px;border:1px solid var(--line);border-radius:8px;
+  background:var(--card);color:var(--ink);font-size:12.5px;outline:none;transition:width .2s,border-color .2s;
+}
+.search input:focus{width:250px;border-color:var(--accent)}
+.search svg{position:absolute;left:9px;top:50%;transform:translateY(-50%);opacity:.45}
+.iconbtn{
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;
+  background:var(--card);color:var(--muted);transition:.15s;flex:0 0 auto;
+}
+.iconbtn:hover{color:var(--ink);border-color:var(--accent)}
+.wrap{max-width:860px;padding:30px 30px 90px}
+
+/* ---------- TYPO ---------- */
+h2.page{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 26px;max-width:64ch}
+h3{font-size:16.5px;margin:28px 0 10px;letter-spacing:-.01em}
+h4{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px;font-weight:700}
+p{margin:0 0 12px}
+.lead{font-size:15.5px;color:var(--muted)}
+
+/* ---------- COMPONENTS ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.chip{font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
+.chip.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.warn{background:var(--amber-soft);border-color:transparent;color:var(--amber)}
+.chip.ok{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0;box-shadow:var(--shadow)}
+.card.tight{padding:14px 16px}
+.card h4{margin-top:0}
+.kkey{border-left:3px solid var(--accent)}
+.kwarn{border-left:3px solid var(--amber)}
+.khafal{border-left:3px solid var(--amber);background:var(--amber-soft)}
+.kink{border-left:3px solid #3b5bdb}
+
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 7px}
+li::marker{color:var(--muted)}
+.tag{font-weight:700;color:var(--accent)}
+q, .quote{font-style:italic;font-family:Georgia,"Times New Roman",serif}
+.quote{background:var(--accent-soft);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:14.5px}
+.quote .src{display:block;font-style:normal;font-family:inherit;font-size:11.5px;color:var(--muted);margin-top:8px;text-align:right}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin:14px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{background:var(--accent-soft);text-align:left;padding:9px 12px;font-weight:600;font-size:12px;color:var(--accent)}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:hover td{background:var(--paper)}
+
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:16px 0;font-size:12.5px}
+.flow .n{background:var(--card);border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:6px 10px;font-weight:600}
+.flow .arr{color:var(--muted)}
+
+/* ---------- PETA ---------- */
+.lenses{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.lens{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px;position:relative;overflow:hidden}
+.lens:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--accent)}
+.lens b{display:block;font-size:13.5px;margin-bottom:3px}
+.lens span{font-size:12px;color:var(--muted);line-height:1.45;display:block}
+.cluster{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.cluster:last-child{border-bottom:none}
+.cluster .badge{
+  flex:0 0 auto;width:30px;height:30px;border-radius:8px;background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;font-weight:800;font-size:12px;
+}
+
+/* ---------- QUIZ ---------- */
+.quizhead{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.qmeta{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.qbar{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin:0 0 20px}
+.qbar>i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.qtext{font-size:17.5px;line-height:1.45;font-weight:600;margin:0 0 18px;letter-spacing:-.01em}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);
+  font-size:14px;line-height:1.5;transition:.13s;
+}
+.opt:hover:not(.locked){border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{
+  flex:0 0 22px;height:22px;border-radius:6px;background:var(--paper);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:11.5px;font-weight:700;color:var(--muted);
+}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .k{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.dim{opacity:.55}
+.opt.locked{cursor:default}
+.explain{margin-top:16px;border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.6;animation:fade .25s}
+.explain.good{background:var(--ok-soft);border:1px solid color-mix(in srgb,var(--ok) 35%, transparent)}
+.explain.bad{background:var(--bad-soft);border:1px solid color-mix(in srgb,var(--bad) 35%, transparent)}
+.explain b{display:block;margin-bottom:5px;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.actions{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}
+.btn{
+  padding:9px 16px;border-radius:9px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:600;
+  transition:.15s;
+}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+
+/* ---------- FLASHCARD ---------- */
+.fcstage{perspective:1400px;margin:20px 0 16px}
+.fcard{
+  position:relative;min-height:230px;border-radius:16px;cursor:pointer;transform-style:preserve-3d;
+  transition:transform .5s cubic-bezier(.4,.2,.2,1);background:transparent;
+}
+.fcard.flipped{transform:rotateY(180deg)}
+.fface{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:26px;
+  display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);background:var(--card);
+  box-shadow:var(--shadow);
+}
+.fface.back{transform:rotateY(180deg);background:var(--accent-soft);justify-content:flex-start;padding-top:30px}
+.fface .lab{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.fface .term{font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-.02em}
+.fface .def{font-size:14.5px;line-height:1.62}
+.fface .hint{position:absolute;bottom:14px;left:26px;font-size:11px;color:var(--muted)}
+.fcctl{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.fcctl .spacer{flex:1}
+
+/* ---------- LISAN ---------- */
+.timer{font-size:34px;font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.02em}
+.timer.low{color:var(--bad)}
+.modal{position:fixed;inset:0;background:rgba(20,23,28,.5);display:none;place-items:center;padding:20px;z-index:60}
+.modal.show{display:grid}
+.modal .box{
+  background:var(--card);border-radius:16px;max-width:620px;width:100%;max-height:82vh;overflow:auto;
+  padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+.modal .box h3{margin-top:0}
+
+.kbd{font:11.5px ui-monospace,Menlo,monospace;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--muted)}
+.empty{color:var(--muted);padding:30px 0;text-align:center;font-size:13.5px}
+mark{background:var(--amber-soft);color:inherit;border-radius:3px;padding:0 2px}
+
+@media (max-width:820px){
+  .app{grid-template-columns:1fr}
+  aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line);padding-bottom:16px}
+  .nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+  .wrap{padding:22px 18px 70px}
+  .topbar{padding:10px 18px}
+  .search input{width:130px}
+  .search input:focus{width:150px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand">
+    <div class="mark">KP</div>
+    <div>
+      <h1>Ruang Belajar</h1>
+      <small>Kebijakan Publik · Ujian Lisan</small>
+    </div>
+  </div>
+  <div class="navlabel">Ikhtisar</div>
+  <div class="nav" id="navTop"></div>
+  <div class="navlabel">13 Topik</div>
+  <div class="nav" id="navTopics"></div>
+  <div class="navlabel">Latihan</div>
+  <div class="nav" id="navLatihan"></div>
+  <div class="progresswrap">
+    <div class="lab"><span>Progres belajar</span><span id="progTxt">0%</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+    <div class="mini-stats">
+      <div><b id="stTopics">0/13</b>topik dibaca</div>
+      <div><b id="stQuiz">–</b>skor kuis</div>
+    </div>
+  </div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div class="crumb" id="crumb">Ikhtisar <b>Peta Besar</b></div>
+    <div class="spacer"></div>
+    <div class="search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="search" type="search" placeholder="Cari topik, istilah…" autocomplete="off">
+    </div>
+    <button class="iconbtn" id="themeBtn" title="Ganti tema terang/gelap">◐</button>
+  </div>
+  <div class="wrap" id="view"></div>
+</main>
+</div>
+
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const TOPICS = [
+{id:1,title:"Apa itu Kebijakan Publik",prio:3,sesi:"Sesi 1",src:["Birkland Ch.1","Cairney Ch.2 (pp. 23–26; 32–34)"],
+core:[
+"<b>Kebijakan publik</b> dapat merujuk pada banyak hal sekaligus: <i>aim</i> (tujuan), <i>decision</i> (keputusan), <i>program/action</i>, <i>output</i>, <i>outcome</i>, sampai <i>process</i>. Tidak ada satu definisi sederhana yang mencakup semuanya.",
+"<b>Policy ≠ government decision.</b> Kebijakan mencakup bagaimana keputusan itu terbentuk, bekerja, dan menghasilkan konsekuensi.",
+"<b>Policy cycle</b>: problem &rarr; agenda setting &rarr; formulasi &rarr; legitimasi/adopsi &rarr; implementasi &rarr; evaluasi &rarr; maintenance/change/termination.",
+"<b>Rasionalitas komprehensif</b>: definisikan masalah, susun tujuan, daftar alternatif, kumpulkan informasi, perkirakan konsekuensi, bandingkan &mdash; standar ideal, bukan deskripsi kenyataan.",
+"<b>Bounded rationality</b> (Simon): informasi, waktu, dan kapasitas kognitif terbatas; memilih yang &ldquo;cukup baik&rdquo; (<i>satisficing</i>).",
+"<b>Incrementalism</b> (Lindblom): bergerak bertahap dari kebijakan yang sudah ada (<i>muddling through</i>)."],
+why:"<p><b>Kenapa kebijakan itu fenomena politik?</b> Karena di dalamnya beroperasi <i>power, interests, institutions, ideas</i>, konflik, dan negosiasi. Pertanyaan teknis &ldquo;di mana jalan sebaiknya dibangun?&rdquo; selalu punya lanjutan politik: siapa menentukan lokasi, siapa untung, siapa kehilangan tanah, siapa punya akses ke pemerintah, dan mengapa alternatif A dipilih, bukan B.</p><p><b>Kenapa policy cycle tidak cukup?</b> Tidak semua isu sampai ke keputusan; keputusan tidak selalu diimplementasikan seperti desain; implementasi dan evaluasi berjalan bersamaan; kebijakan berubah di tengah jalan; kebijakan lama memengaruhi yang baru. Siklus itu <i>peta analisis, bukan teritori</i>.</p>",
+contoh:"<b>Bantuan sosial.</b> Membaca peraturannya saja tidak cukup. Harus bertanya: siapa yang didefinisikan &ldquo;miskin&rdquo;, siapa yang menentukan kriteria, siapa masuk DTKS, siapa tidak, bagaimana keputusan dibuat, siapa memengaruhi, bagaimana diterapkan, dan apa yang dialami warga.",
+kaitan:"Topik ini adalah induk: empat lensa dipakai di semua sesi. Perdebatan rasionalitas dibahas lagi di Topik 4; kritik terhadap siklus linear disambung Bacchi (Topik 3) dan Cairney (Topik 13).",
+quote:{t:"Stages adalah peta analisis, bukan teritori.",s:"Slide Sesi 1"},
+key:["Kebijakan bukan hanya keputusan pemerintah: ia proses, praktik, dan konsekuensi.","Policy process bersifat politis; analisis wajib menanyakan &ldquo;mengapa kebijakan ini yang dipilih&rdquo;, bukan hanya &ldquo;apakah efektif&rdquo;.","Siklus kebijakan = peta, bukan teritori."]},
+
+{id:2,title:"Konteks Kebijakan Publik",prio:3,sesi:"Sesi 2",src:["Tilly & Goodin 2011","Cairney Ch.3 (pp. 48–59)"],
+core:[
+"<b>Konteks</b> = lingkungan politik, sosial, ekonomi, historis, kultural, kelembagaan tempat kebijakan berlangsung. Jawaban jujur atas pertanyaan besar ilmu politik: <b>&ldquo;It depends&rdquo;</b>.",
+"<b>Tiga jenis efek kontekstual</b> (Tilly &amp; Goodin): konteks memengaruhi (1) pemahaman analis, (2) bukti yang tersedia, (3) proses politiknya sendiri.",
+"<b>Empat ontologi</b>: holism, methodological individualism, phenomenological individualism, relational realism.",
+"<b>Mekanisme</b>: environmental (pengaruh eksternal), cognitive (perubahan persepsi), relational (perubahan koneksi). Mekanisme berkonkatenasi menjadi proses, proses berpadu menjadi episode.",
+"<b>Power</b> (Cairney Ch.3): bukan hanya menang dalam keputusan terbuka, tetapi juga menentukan isu apa yang dibahas &mdash; dan yang tidak."],
+why:"<p>Kebijakan tidak dibuat di ruang hampa: aktor dengan kepentingan dan gagasan bekerja dalam ekosistem tertentu, dengan institusi dan relasi kuasa yang tidak seimbang. Memahami konteks berarti memahami <i>batasan dan kemungkinan</i> tindakan.</p><p>Penting: konteks bukan &ldquo;noise&rdquo; yang harus dibersihkan demi mencari hukum umum. Bagi Tilly &amp; Goodin, perhatian pada konteks justru memperkuat pengetahuan sistematis, karena efek kontekstual dapat dijelaskan secara teratur lewat mekanisme.</p>",
+contoh:"<b>Reformasi KPK</b>: memahami mengapa KPK melemah butuh konteks &mdash; konfigurasi koalisi, keputusan hukum, institusi, dan gagasan tentang pemberantasan korupsi. <b>PSBB vs PPKM</b>: aturan yang sama berjalan berbeda di Jakarta, Bali, atau Papua karena kapasitas daerah dan politik federatif.",
+kaitan:"Konteks adalah lensa pertama C-C-P-C; dipakai di Topik 10 (krisis mengubah konteks), Topik 12 (konteks penerima), dan 13 (institusi membatasi analisis).",
+quote:{t:"Political processes depend on context in ways that are themselves susceptible to systematic exploration and elaboration.",s:"Tilly & Goodin 2011"},
+key:["Jawaban untuk pertanyaan politik: <b>it depends</b> &mdash; lalu tanyakan &ldquo;tergantung pada apa?&rdquo;.","Konteks bekerja pada tiga level: pemahaman analis, bukti, dan proses itu sendiri.","Mekanisme (environmental/cognitive/relational) adalah cara konteks menghasilkan efek."]},
+
+{id:3,title:"Agenda Setting & Konstruksi Masalah",prio:3,sesi:"Sesi 3",src:["Birkland Ch.7","Cairney Ch.9 (Punctuated Equilibrium)","Bacchi 2012"],
+core:[
+"<b>Empat level agenda</b>: agenda universe &rarr; systemic (layak dipertimbangkan, dalam yurisdiksi pemerintah) &rarr; institutional (dipertimbangkan serius) &rarr; decision (segera diputuskan).",
+"<b>Kondisi vs masalah</b>: kondisi menjadi masalah bila dianggap dapat diubah, ada pihak bertanggung jawab, dan tersedia solusi. Solusi bahkan bisa muncul lebih dulu dan membentuk definisi masalah.",
+"<b>Jalur masuk agenda</b> (Birkland): perubahan <i>indikator</i> dan <i>focusing events</i>.",
+"<b>Tiga wajah kekuasaan</b>: terlihat (menang debat), menahan isu (<i>non-decision making</i>), dan membentuk pemahaman (membuat status quo terasa wajar).",
+"<b>Punctuated Equilibrium</b> (Baumgartner &amp; Jones): stabil karena policy monopoly &amp; policy image, lalu berubah cepat ketika atensi meluas.",
+"<b>WPR</b> (Bacchi): kebijakan tidak menyelesaikan masalah yang sudah ada; kebijakan <i>memproduksi</i> masalah dengan makna tertentu. Analisis dimulai dari solusi."],
+why:"<p>Agenda setting adalah saringan ganda: apakah isu dianggap masalah, dan siapa yang berhasil membuatnya diprioritaskan. Atensi pemerintah adalah sumber daya langka &mdash; masuknya satu isu berarti mundurnya isu lain.</p><p>Karena itu pertanyaan analitis yang tepat bukan &ldquo;apa masalahnya?&rdquo; tetapi &ldquo;mengapa isu ini, dengan representasi ini, yang dipilih?&rdquo; &mdash; persis yang ditanyakan WPR lewat enam pertanyaannya.</p>",
+contoh:"<b>MBG</b>: gizi buruk lama ditangani Kemenkes secara teknis, tetapi baru naik ke agenda nasional setelah menjadi janji kampanye 2024 dan masuk Asta Cita; Januari 2025 berjalan dengan anggaran besar lewat Badan Gizi Nasional. Kasus keracunan massal (focusing event) tidak otomatis menggeser citra kebijakan karena dibingkai sebagai masalah higiene dapur.",
+kaitan:"Agenda setting &rarr; formulasi (Topik 4): definisi masalah menentukan opsi. WPR berguna juga untuk evaluasi (Topik 7) dan membaca MBG (Topik 6, 9, 11).",
+quote:{t:"What one proposes to do about something reveals what one thinks is problematic (needs to change).",s:"Carol Bacchi 2012, WPR approach"},
+key:["Tidak semua isu menjadi masalah kebijakan; masalah dikonstruksi.","Atensi adalah sumber daya langka; power bekerja melalui agenda, bukan hanya keputusan.","WPR: baca solusi untuk menemukan masalahnya &mdash; dan cari keheningannya."]},
+
+{id:4,title:"Formulasi Kebijakan",prio:3,sesi:"Sesi 4",src:["Birkland Ch.10","Cairney Ch.5"],
+core:[
+"<b>Lima elemen formulasi</b>: tujuan &rarr; teori perubahan (model sebab-akibat) &rarr; tools/instrumen &rarr; target &rarr; rencana implementasi.",
+"<b>Tujuan ambigu &amp; bertentangan</b>: &ldquo;mengentaskan kemiskinan&rdquo;, &ldquo;memberantas korupsi&rdquo;, &ldquo;pemerataan&rdquo; &mdash; terdengar baik tetapi tidak menunjukkan apa yang diukur dan dikorbankan.",
+"<b>Tipe masalah</b> (Glouberman &amp; Zimmerman): sederhana (resep) &rarr; comprehensive rationality; rumit (mesin) &rarr; bounded; kompleks (mengasuh anak) &rarr; incremental.",
+"<b>Instrumen</b>: jenis aktivitas, cara intervensi, tingkat keterpusatan, otomatisasi; ekonomis vs politis.",
+"<b>Comprehensive rationality</b>: optimal, semua alternatif, informasi lengkap &mdash; standar normatif, tidak realistis. <b>Bounded</b>: cukup baik. <b>Incremental</b>: bertahap, konsensus, hindari perubahan besar."],
+why:"<p>Formulasi terdengar teknis, tetapi kenyataannya politik: memilih tujuan berarti memilih nilai siapa yang diutamakan; memilih instrumen berarti memilih siapa yang menanggung beban.</p><p>Slide kelas mengutip Blomkamp dkk. (2017): instrumen tampaknya <i>dipilih lebih dahulu</i> sebelum analisis kebijakan dilakukan &mdash; pilihan alat sering mendahului alasan rasional.</p>",
+contoh:"<b>MBG</b>: tujuan (gizi anak) &rarr; teori perubahan (memberi makan &rarr; memperbaiki gizi) &rarr; instrumen (dapur SPPG terpusat) &rarr; target (siswa) &rarr; rencana implementasi (Badan Gizi Nasional). Bacchi akan bertanya keheningan apa yang ada: kemiskinan struktural, sanitasi, air bersih.",
+kaitan:"Melanjutkan Topik 1 (rasionalitas) dan Topik 3 (masalah); ketiga model dipakai lagi di Topik 5, 10, dan 13.",
+quote:{t:"Policy instruments tended not to be designed based on the most rational means to achieve a high level strategy. Rather, the instruments seemed to be selected before any policy analysis took place.",s:"Blomkamp dkk. 2017, dikutip di slide Sesi 4"},
+key:["Formulasi = menerjemahkan masalah menjadi tujuan, teori perubahan, instrumen, target, rencana.","Model ideal berguna sebagai patokan; praktiknya bounded &amp; incremental.","Cocokkan model dengan tipe masalah: sederhana/rumit/kompleks."]},
+
+{id:5,title:"Implementasi",prio:3,sesi:"Sesi 5",src:["Birkland Ch.9","Cairney Ch.2","Brodkin Ch.7"],
+core:[
+"<b>Implementasi</b>: proses kebijakan yang disahkan pemerintah dijalankan oleh agensi terkait.",
+"<b>Implementation gap</b> (Cairney): jarak ekspektasi pembuat kebijakan dan hasil sesungguhnya.",
+"<b>Top-down vs bottom-up</b>: top-down menuntut <i>perfect compliance</i>; bottom-up melihat <i>street-level bureaucrats</i> sebagai &ldquo;real policy makers&rdquo; yang membentuk kebijakan lewat diskresi.",
+"<b>Diskresi</b> (Brodkin): aturan resmi bersifat umum dan ambigu; implementer menerjemahkan aturan makro menjadi tindakan mikro.",
+"<b>Tujuh alasan kegagalan</b> (Cairney): tujuan tidak jelas; dianggap berfungsi otomatis; sumber daya tidak tersedia; aparat tidak terampil/tidak patuh; ketergantungan pihak lain; dukungan kelompok berpengaruh hilang; kondisi di luar kendali.",
+"<b>Hogwood &amp; Gunn</b>: bad execution, bad policy, bad luck. <b>Pressman &amp; Wildavsky</b>: makin banyak titik persetujuan, makin besar kemungkinan gagal."],
+why:"<p>Kebijakan di atas kertas bukan kebijakan di lapangan. Teks kebijakan hampir selalu ambigu, sementara pelaksana di garda depan menghadapi situasi konkret dengan sumber daya terbatas &mdash; mereka memutuskan siapa dilayani, siapa diperiksa, syarat mana diketatkan. Di situlah kebijakan dibentuk ulang: bisa diperbaiki, bisa disimpangkan.</p>",
+contoh:"<b>PT KAI</b>: sebelum reformasi pedagang asongan bebas, merokok di mana saja, calo. Jonan bersama kepala stasiun menegakkan boarding pass dan sterilisasi stasiun &mdash; budaya pengguna berubah. <b>Food estate Merauke</b>: implementer kaku, top-down, berorientasi target lahan; ekosistem sagu rusak, warga tersingkir, sawah gagal panen karena tanah asam.",
+kaitan:"Menghubungkan formulasi (Topik 4) dengan pengalaman warga (Topik 6) dan pembelajaran warga (Topik 9). Muncul lagi saat krisis (Topik 10) dan saat melihat peran analis (Topik 13).",
+quote:{t:"The process by which policies enacted by government are put into effect by the relevant agencies.",s:"Birkland, dikutip slide Sesi 5"},
+key:["Implementasi bukan eksekusi pasif: ia arena politik.","Diskresi street-level adalah tempat kebijakan benar-benar ditentukan.","Kegagalan punya banyak sumber: eksekusi, desain, keberuntungan."]},
+
+{id:6,title:"Beban Administratif",prio:3,sesi:"Sesi 6",src:["Herd & Moynihan 2018 Ch.1","Cairney 2021 Ch.8"],
+core:[
+"<b>Administrative burden</b>: pengalaman individu atas pelaksanaan kebijakan sebagai sesuatu yang memberatkan &mdash; biaya belajar, kepatuhan, dan psikologis yang dialami warga.",
+"<b>Learning costs</b>: waktu &amp; usaha mengetahui program, kelayakan, manfaat, syarat, cara akses.",
+"<b>Compliance costs</b>: menyediakan informasi/dokumen, biaya finansial, menghindari atau merespons permintaan diskresioner administrator.",
+"<b>Psychological costs</b>: stigma, kehilangan otonomi karena pengawasan intrusif, frustrasi, stres karena ketidakpastian.",
+"<b>Tiga sifat</b>: konsekuensial (memengaruhi hidup), distributif (jatuh pada kelompok rentan), dikonstruksi (produk pilihan politik &amp; kapasitas administrasi).",
+"<b>Bukan red tape</b>: red tape = aturan tanpa tujuan sah; beban bisa melayani tujuan sah negara."],
+why:"<p>Kebijakan yang tampak sederhana dari sisi pemerintah bisa menjadi beban besar yang tidak proporsional bagi warga &mdash; terutama yang paling membutuhkan. Beban adalah cara warga benar-benar &ldquo;mengalami negara&rdquo;.</p><p>Beban juga <i>policymaking by other means</i>: bila pemerintah ingin mengurangi akses tanpa melarang, cukup buat prosedurnya sulit &mdash; opaque, controllable, tampak netral dan teknis.</p>",
+contoh:"<b>PKH</b>: memahami mekanisme kelayakan yang rumit, mengorbankan waktu, menelan rasa malu. <b>e-KTP syarat Pemilu</b>: blangko kosong dan antrean lambat membuat kelompok marginal kehilangan hak pilih. <b>Calon independen Pilkada</b>: ratusan ribu fotokopi KTP + verifikasi faktual sebagai cara membatasi pesaing tanpa melarang.",
+kaitan:"Jembatan dari implementasi (Topik 5) ke pembelajaran warga (Topik 9). Terkait MBG (Topik 3, 11) dan kriteria evaluasi (Topik 7).",
+quote:{t:"Ultimately, administrative burdens are the fine print of the social contract between citizens and their government.",s:"Herd & Moynihan 2018, Ch.1"},
+key:["Beban = learning + compliance + psychological; tidak proporsional.","Beban adalah pilihan politik terselubung.","Mengurangi beban bisa lebih berdampak daripada menambah manfaat."]},
+
+{id:7,title:"Evaluasi Kebijakan",prio:3,sesi:"Sesi 7",src:["Bovens, 't Hart & Kuipers 2008"],
+core:[
+"<b>Evaluasi</b> = penilaian <i>ex post</i> atas kekuatan dan kelemahan kebijakan &mdash; bukan analisis <i>ex ante</i>.",
+"<b>Rasionalistik</b>: ukuran jelas, data empiris, biaya-manfaat, target vs hasil. <b>Argumentatif</b>: pertukaran argumen, perspektif banyak pihak, evaluasi penuh nilai.",
+"<b>Dua dimensi</b>: programmatic (efektivitas, efisiensi, resiliensi) vs political (legitimasi, simbol, opini, blame).",
+"<b>Evaluating body</b>: peneliti, konsultan, lembaga pengawas, komisi parlemen &mdash; masing-masing membawa kriteria.",
+"<b>Blame game</b> dan <b>mobilization of bias</b>: institusi evaluasi bisa memihak, mengatur sebagian kelompok masuk dan sebagian keluar."],
+why:"<p>Evaluasi tampak teknis, tetapi selalu normatif: memilih kriteria = memilih nilai yang penting. Dalam dunia nyata ia berisiko menjadi ritual kosong atau senjata blame game.</p><p>Contoh dari bacaan: evaluasi Head Start jangka pendek dipakai Nixon untuk memangkas program; angka OECD terlihat netral, tetapi kategori &ldquo;pengangguran&rdquo; di Belgia bermakna berbeda (8% menurut OECD vs 23,5% penerima tunjangan menurut agensi nasional) &mdash; definisi adalah arena perebutan.</p>",
+contoh:"<b>MBG</b>: rasionalis menghitung apakah nilai gizi setara biaya; argumentatif menilai kontribusi pada gizi masyarakat menengah ke bawah. <b>Relokasi Ciliwung</b>: pemerintah mengukur dari jumlah warga direlokasi; warga dari kelayakan hunian baru.",
+kaitan:"Memberi umpan balik ke pembelajaran (Topik 8); konsep programmatic/political mirip decision/process/politics saat krisis (Topik 10) dan evaluasi berbasis bukti (Topik 11).",
+quote:{t:"It is only a slight exaggeration to say, paraphrasing Clausewitz, that policy evaluation is nothing but the continuation of politics by other means.",s:"Bovens, 't Hart & Kuipers 2008, Ch.15"},
+key:["Evaluasi ex post; selalu normatif dan politis.","Bedakan dimensi programmatic vs political &mdash; bisa berbeda arah.","Siapa yang menetapkan kriteria menentukan siapa yang dinyatakan berhasil."]},
+
+{id:8,title:"Policy Learning & Change",prio:3,sesi:"Sesi 8",src:["Moyson, Scholten & Weible 2017"],
+core:[
+"<b>Policy learning</b>: penyesuaian pemahaman dan keyakinan terkait kebijakan (Dunlop &amp; Radaelli).",
+"<b>Policy change</b>: perubahan tujuan, instrumen, atau pengaturan kebijakan dari waktu ke waktu.",
+"<b>Tiga level</b>: mikro (individu, &ldquo;puzzling&rdquo;), meso (organisasi/jaringan), makro (sistem, lintas unit &mdash; terkait transfer/difusi).",
+"<b>Empat pertanyaan</b>: Who learns? What? How? What is the effect?",
+"<b>Medium</b>: informasi/bukti, pengalaman, interaksi sosial. <b>Penggunaan pengetahuan</b>: instrumental vs simbolik."],
+why:"<p>Learning tidak otomatis menjadi change. Tiga kemungkinan: pembelajaran menghasilkan perubahan; pembelajaran tidak menghasilkan perubahan karena kepentingan politik mengunci; pembelajaran justru memperkuat kebijakan lama lewat <i>motivated reasoning</i>.</p><p>Faktor: psikologis (preferensi stabil, bias), sosial (jaringan, policy broker), institusional (aturan). Bahkan perubahan paradigmatik cepat sering terjadi <i>tanpa</i> pembelajaran.</p>",
+contoh:"<b>WFH saat COVID-19</b> (slide): mikro street-level, meso kementerian/lembaga, makro pemerintah pusat; yang dipelajari: pengelolaan masalah dan pengetahuan teknis-manajerial digital; hasilnya pergeseran bertahap ke kerja jarak jauh lewat aturan KemenPAN-RB.",
+kaitan:"Menyambung evaluasi (Topik 7) ke krisis (Topik 10), bukti (Topik 11), difusi (Topik 12: learning sebagai mekanisme), dan warga (Topik 9).",
+quote:{t:"One of the principal factors affecting policy at time-1 is policy at time-0.",s:"Hall 1993, dikutip Moyson dkk."},
+key:["Learning = perubahan keyakinan; change = perubahan kebijakan. Tidak identik.","Kerangka: Who? What? How? Effect?","Pembelajaran bisa mengubah, tidak mengubah, atau memperkuat."]},
+
+{id:9,title:"Citizen Learning & Political Action",prio:3,sesi:"Sesi 9",src:["Soss 1999","Mettler & SoRelle 2018"],
+core:[
+"<b>Kebijakan sebagai situs pembelajaran politik</b>: warga belajar tentang cara pemerintah bekerja, cara pejabat memperlakukan mereka, dan seberapa berhasil tindakan politik mereka.",
+"<b>Empat pelajaran</b>: sifat otoritas &amp; birokrasi; efektivitas &amp; risiko bersuara; <i>political scripts</i> &amp; spillover; status kewarganegaraan &amp; stigma.",
+"<b>AFDC vs SSDI</b>: means-tested dengan caseworker &amp; review rutin vs asuransi sosial dengan inisiatif peserta &mdash; desain berbeda, pelajaran berbeda.",
+"<b>Internal efficacy</b> (&ldquo;aku mampu&rdquo;) vs <b>external efficacy</b> (&ldquo;mereka mendengar&rdquo;).",
+"<b>Political withdrawal</b>: menarik diri karena sia-sia (<i>futility</i>), takut retribusi (<i>vulnerability</i>), atau anggapan semua institusi sama."],
+why:"<p>Teka-teki Soss: penerima kesejahteraan punya kepentingan material besar terhadap politik, tetapi justru paling pasif. Penjelasan &ldquo;karakteristik bawaan&rdquo; dan &ldquo;bantuan menumbuhkan ketergantungan&rdquo; tidak cukup. Yang menjelaskan: desain kebijakan membentuk pengalaman, pengalaman membentuk keyakinan tentang agensi, dan karena agensi dikaitkan dengan pemerintah secara keseluruhan, keyakinan itu membentuk orientasi politik yang lebih luas.</p>",
+contoh:"<b>MBG sebagai kelas kewargaan</b>: jika siswa hanya penerima pasif tanpa ruang menyampaikan pendapat, mereka belajar menjadi objek. Jika orang tua dan siswa dilibatkan memantau kualitas, mereka belajar menjadi subjek dengan hak dan suara. Keluhan yang ditanggapi menaikkan efikasi eksternal; yang diabaikan membuat warga menarik diri.",
+kaitan:"Menyambung implementasi &amp; beban (Topik 5&ndash;6): beban dan diskresi adalah kurikulum politik tersembunyi. Menyambung ke partisipasi dan policy feedback.",
+quote:{t:"You learn to be quiet, and just take whatever is dished out.",s:"Nancy, penerima AFDC, dalam Soss 1999"},
+key:["Kebijakan adalah kurikulum: desainnya mengajari warga siapa mereka di mata negara.","AFDC vs SSDI: desain &rarr; pelajaran &rarr; partisipasi.","Quiescence bukan hanya pasivitas bawaan: sering respons rasional."]},
+
+{id:10,title:"Kebijakan Publik saat Krisis",prio:2,sesi:"Sesi 10",src:["Weible dkk. 2020","Slide krisis"],
+core:[
+"<b>Krisis</b> (Rosenthal dkk.): ancaman terhadap nilai penting + urgensi bertindak + ketidakpastian.",
+"<b>10 perspektif</b> Weible dkk.: kebijakan domestik, manajemen krisis, kebijakan global, jaringan, implementasi, keahlian, emosi, narasi, pembelajaran, keberhasilan/kegagalan.",
+"<b>Dua level respons</b>: strategis (pemimpin politik-administratif) dan operasional (nakes, epidemiolog, manajer darurat).",
+"<b>Framing contests &amp; blame games</b>; <b>transboundary crisis</b> melampaui batas wilayah, sektor, yurisdiksi.",
+"<b>Emosi</b> dipakai strategis: Trump &ldquo;virus asing&rdquo;, Johnson &ldquo;pembunuh tak terlihat&rdquo;, Löfven &ldquo;menguji kita sebagai manusia&rdquo;.",
+"<b>Evaluasi krisis</b>: decision, process, politics &mdash; bisa <i>mixed trajectory</i>."],
+why:"<p>Krisis adalah laboratorium alami semua konsep mata kuliah: agenda bergeser mendadak, kredensial pakar naik, koordinasi terfragmentasi diuji, implementasi bergantung diskresi, warga ikut menentukan hasil, dan pembelajaran terhambat tekanan.</p><p>Poin penting: <b>krisis tidak menghapus politik</b> &mdash; ia mempercepat dan memperbesarnya.</p>",
+contoh:"Indonesia: kasus pertama Maret 2020 &rarr; PSBB April 2020 &rarr; PPKM 2021. UU Kekarantinaan Kesehatan No. 6/2018 Pasal 55(1): kebutuhan hidup dasar selama karantina wilayah menjadi tanggung jawab pemerintah pusat &mdash; yang dalam praktiknya diuji kapasitas daerah.",
+kaitan:"Memakai ulang agenda (3), formulasi (4), implementasi (5), beban (6), evaluasi (7), learning (8), warga (9), bukti (11); juga contoh difusi kebijakan (12).",
+quote:{t:"Public policy is not self-enacting; rather, administrative actions bridge a government's intent to do something (policy) and the real-world impacts of that intent.",s:"Weible dkk. 2020"},
+key:["Krisis = ancaman + urgensi + ketidakpastian.","Respons berlangsung di level strategis &amp; operasional.","Evaluasi krisis memisahkan decision, process, politics."]},
+
+{id:11,title:"Bukti dan Politik Kebijakan",prio:3,sesi:"Sesi 11",src:["Parkhurst 2017","Cairney 2021"],
+core:[
+"<b>EBP</b>: kebijakan sebaiknya mengikuti bukti ilmiah terbaik, dengan hierarki ala kedokteran klinis (RCT, meta-analisis).",
+"<b>Technical bias</b>: bukti dipakai dengan cara melanggar praktik ilmiah terbaik &mdash; cherry-picking, manipulasi. Soal <i>scientific fidelity</i>.",
+"<b>Issue bias</b>: penggunaan bukti menggeser debat ke isu tertentu secara tidak transparan &mdash; hanya yang terukur yang dianggap penting. Soal <i>democratic representation</i>.",
+"<b>&ldquo;Works to do what?&rdquo;</b>: sesuatu terbukti efektif belum berarti penting secara sosial &mdash; contoh Viagra.",
+"<b>Appropriate evidence</b>: menyentuh berbagai kepentingan sosial, dikonstruksi berguna untuk tujuan kebijakan, berlaku di konteks lokal.",
+"<b>Good governance of evidence</b>: memastikan bukti rigor dipakai dalam proses inklusif, representatif, akuntabel."],
+why:"<p>Bagi pendukung EBP, masalahnya politisasi sains (technical bias). Bagi kritik, masalahnya depolitisasi politik (issue bias): bahasa bukti menutupi pilihan nilai. Parkhurst menyatakan keduanya sah &mdash; dua nilai normatif yang penting sekaligus.</p><p>Karena itu memperbaiki penggunaan bukti bukan soal menambah bukti, tapi mengelola politiknya.</p>",
+contoh:"<b>MBG</b>: dibingkai sebagai solusi stunting tetapi sasaran utamanya anak sekolah (generalisasi); bukti global school feeding dipakai untuk konteks Indonesia; technical bias: data keracunan berbeda antarlembaga, dugaan mark-up; issue bias: yang diukur porsi dan jumlah dapur, bukan dampak gizi dan keselamatan.",
+kaitan:"Berkaitan dengan agenda setting (angka &amp; indikator), evaluasi (siapa menentukan ukuran), learning (belajar dari bukti atau politik), dan krisis (keahlian &amp; emosi).",
+quote:{t:"Overt deference to EBP does not remove the need for political reasoning; rather politics is introduced 'through the back door' through debates on what is valid evidence rather than on what values should prevail.",s:"Wesselink dkk. 2014, dikutip Parkhurst 2017"},
+key:["Bukti penting, tapi tidak menentukan nilai. &ldquo;Works to do what?&rdquo;","Dua bias: technical (politisasi sains) &amp; issue (depolitisasi nilai).","Tujuan akhir: good governance of evidence."]},
+
+{id:12,title:"Policy Diffusion & Inovasi",prio:3,sesi:"Sesi 12",src:["Porto de Oliveira, Romano, Volden & Karch 2023"],
+core:[
+"<b>Diffusion</b>: keputusan satu pemerintah mengadopsi inovasi dipengaruhi pilihan pemerintah lain (Simmons, Dobbin &amp; Garrett).",
+"<b>Empat tradisi</b>: diffusion (pola adopsi, kuantitatif), transfer (proses &amp; agen, kualitatif), circulation (jaringan &amp; translasi), mobilities (assemblage, mutasi).",
+"<b>Empat mekanisme</b>: learning, competition, coercion, socialization.",
+"<b>Organizing principles</b>: What diffuses, Where, Who, How, When (urutan, timing, ritme).",
+"<b>Karakteristik kebijakan</b>: makin penting/mendesak makin cepat; makin kompleks makin lambat; makin terlihat hasilnya makin cepat; makin fleksibel makin mudah diadopsi."],
+why:"<p>Kebijakan jarang lahir murni dari proses internal: pemerintah belajar dari tetangga, bersaing, dipaksa lembaga internasional, atau mengikuti norma global. Membedakan difusi dari adopsi independen adalah kunci metodologis.</p><p>Tradisi kualitatif mengingatkan: kebijakan yang berpindah tidak utuh &mdash; ia diterjemahkan ulang, dimodifikasi, bahkan berputar balik. Tiga sumber kegagalan (Dolowitz &amp; Marsh): incomplete, uninformed, inappropriate transfer.</p>",
+contoh:"<b>TransJakarta</b> (2004) dari TransMilenio Bogotá (2000). <b>PKH</b> dari Bolsa Família. <b>Mal Pelayanan Publik</b> dari Public Service Hall Georgia. <b>MBG</b> dari model makan siang sekolah global. <b>BPI Danantara</b> dari model sovereign wealth fund (Temasek, Khazanah). <b>KPK</b> dari ICAC Hong Kong &amp; CPIB Singapura.",
+kaitan:"Menyambung learning (Topik 8) di tingkat sistem, bukti (Topik 11: apa yang dipelajari), dan konteks (Topik 2: hasil berbeda karena konteks penerima).",
+quote:{t:"Policies do not 'circulate unchanged'. Rather, they are re-elaborated and re-invented, mutating during the mobility process.",s:"Porto de Oliveira dkk. 2023, Ch.7"},
+key:["Difusi = adopsi dipengaruhi pilihan pemerintah lain.","Empat tradisi: pola, proses, jaringan, mutasi.","Kebijakan bermutasi saat berpindah."]},
+
+{id:13,title:"Analisis Kebijakan sebagai Politik",prio:2,sesi:"Sesi 13",src:["Cairney 2021 Ch.8, 12, 13"],
+core:[
+"<b>Analisis kebijakan adalah tindakan politik</b>: memilih siapa yang terlibat berarti memilih bentuk pengetahuan mana yang dihargai.",
+"<b>Dua cerita pengetahuan</b>: evidence-based policymaking (pakar kecil, hierarki bukti, fidelity tinggi) vs co-production (deliberasi luas, pengetahuan ilmiah + pengalaman + nilai).",
+"<b>Tiga tarik-menarik</b>: berapa banyak orang terlibat? pengetahuan siapa dihitung? siapa mengontrol desain (sentralisasi vs desentralisasi)?",
+"<b>Ekspektasi dampak realistis</b>: audiens tidak jelas, kompetisi tinggi; bukti lebih sering &ldquo;menerangi&rdquo; (enlightenment) daripada menyelesaikan masalah.",
+"<b>&ldquo;Speak truth to power&rdquo; menyesatkan</b>: kebenaran diperdebatkan, kekuasaan tersebar. Ada <i>ladder of ethical engagement</i>."],
+why:"<p>Mengapa analis tidak bisa netral? Karena setiap pilihan metodologis &mdash; bukti mana, siapa diwawancara, kriteria mana &mdash; mendistribusikan keuntungan dan beban. Cairney menawarkan posisi pragmatis-normatif: sadar keterbatasan, jujur soal asumsi, peka konteks, berkomitmen pada debat plural.</p>",
+contoh:"Analis yang menyusun policy paper MBG atau evaluator independen program bantuan: siapa diundang ke proses, data siapa yang dihitung, dan siapa yang menanggung dampaknya &mdash; semua pilihan politik yang tak bisa disembunyikan di balik &ldquo;objektivitas&rdquo;.",
+kaitan:"Menutup lingkaran: politik membentuk kebijakan (sesi 1&ndash;7) dan kebijakan membentuk politik berikutnya (sesi 8&ndash;12), dengan analis sebagai pelaku.",
+quote:{t:"Policy analysis is a political act to decide who should be involved in the policy process.",s:"Cairney 2021, Ch.8"},
+key:["Tidak ada analisis bebas nilai.","Ekspektasi dampak realistis: menerangi, bukan menentukan.","Kombinasikan analisis klasik, proses, dan kritik sosial."]}
+];
+</script>
+<script>
+/* ============================================================
+   KUIS — 45 soal, tiap soal ada alasan jawaban
+   ============================================================ */
+const QUIZ = [
+// --- Topik 1
+{t:1,q:"Pernyataan mana yang paling tepat menggambarkan posisi mata kuliah ini tentang &ldquo;kebijakan publik&rdquo;?",
+ o:["Kebijakan publik adalah keputusan resmi pemerintah yang tertulis dalam peraturan",
+    "Kebijakan publik mencakup tujuan, keputusan, program, output, outcome, dan proses sekaligus",
+    "Kebijakan publik hanya bisa diukur lewat anggaran yang dialokasikan",
+    "Kebijakan publik identik dengan tindakan birokrasi sehari-hari"],a:1,
+ why:"Slide Sesi 1 secara eksplisit menyebut policy bisa merujuk pada aim, decision, program/action, output, outcome, dan process &mdash; dan tidak ada satu definisi sederhana yang mencakup semuanya. Pilihan lain mempersempit kebijakan pada satu wajah saja."},
+{t:1,q:"Apa fungsi policy cycle (stages model) dalam analisis, menurut slide Sesi 1?",
+ o:["Menjelaskan bahwa proses kebijakan selalu berjalan linear dan berurutan",
+    "Menjadi standar untuk menilai apakah suatu pemerintahan demokratis",
+    "Sebagai peta analisis untuk menata pertanyaan, bukan deskripsi realitas",
+    "Menggantikan teori-teori proses kebijakan yang lebih baru"],a:2,
+ why:"Kalimat kuncinya: &ldquo;Stages adalah peta analisis, bukan teritori.&rdquo; Siklus berguna menata pertanyaan, tetapi realitasnya tidak linear: isu bisa tidak sampai keputusan, implementasi dan evaluasi bisa bersamaan, kebijakan berubah di tengah jalan."},
+{t:1,q:"Perbedaan paling tepat antara bounded rationality dan incrementalism adalah…",
+ o:["Bounded rationality soal keterbatasan kognitif; incrementalism soal strategi politik bergerak bertahap",
+    "Bounded rationality berlaku di negara maju; incrementalism di negara berkembang",
+    "Keduanya sama, hanya berbeda nama tokoh",
+    "Bounded rationality soal anggaran; incrementalism soal waktu"],a:0,
+ why:"Bounded rationality (Simon) menjelaskan keterbatasan informasi, waktu, dan kapasitas kognitif sehingga aktor memilih yang &ldquo;cukup baik&rdquo;. Incrementalism (Lindblom) menjelaskan pola keputusan yang bergerak sedikit dari kebijakan lama demi konsensus dan menghindari resistensi &mdash; keduanya berdimensi berbeda."},
+
+// --- Topik 2
+{t:2,q:"Menurut Tilly &amp; Goodin, konteks memengaruhi tiga hal. Mana yang BUKAN termasuk?",
+ o:["Pemahaman analis terhadap proses politik",
+    "Bukti yang tersedia untuk menguji proses politik",
+    "Proses politik itu sendiri",
+    "Nilai tukar mata uang negara yang diteliti"],a:3,
+ why:"Ketiga efek kontekstual yang disebut Tilly &amp; Goodin adalah: pemahaman analis, ketersediaan bukti, dan proses politiknya sendiri. Nilai tukar hanyalah salah satu variabel ekonomi, bukan kategori efek kontekstual yang mereka rumuskan."},
+{t:2,q:"&ldquo;It depends&rdquo; dalam analisis politik kontekstual paling tepat dipahami sebagai…",
+ o:["Pengakuan bahwa ilmu politik tidak bisa menghasilkan pengetahuan sistematis",
+    "Ajakan menanyakan &ldquo;tergantung pada apa?&rdquo; lalu menjelaskannya lewat mekanisme",
+    "Alasan untuk tidak mengambil kesimpulan apa pun",
+    "Kritik bahwa semua teori politik salah"],a:1,
+ why:"Tilly &amp; Goodin justru berargumen bahwa ketergantungan pada konteks bisa dieksplorasi secara sistematis lewat mekanisme (environmental, cognitive, relational). Jadi &ldquo;it depends&rdquo; bukan menyerah, melainkan mengarahkan pertanyaan."},
+{t:2,q:"Dalam kerangka Tilly &amp; Goodin, perubahan persepsi aktor terhadap suatu isu termasuk mekanisme…",
+ o:["Environmental","Cognitive","Relational","Institutional"],a:1,
+ why:"Mekanisme cognitive adalah perubahan persepsi dan pemahaman; environmental adalah pengaruh eksternal pada kondisi; relational adalah perubahan koneksi antar orang atau kelompok."},
+
+// --- Topik 3
+{t:3,q:"Urutan level agenda dari paling luas ke paling sempit adalah…",
+ o:["Decision &rarr; institutional &rarr; systemic &rarr; universe",
+    "Universe &rarr; systemic &rarr; institutional &rarr; decision",
+    "Systemic &rarr; universe &rarr; decision &rarr; institutional",
+    "Universe &rarr; institutional &rarr; systemic &rarr; decision"],a:1,
+ why:"Slide Sesi 3 menyusunnya sebagai saringan bertingkat: agenda universe (semua isu yang mungkin dibicarakan), lalu systemic (layak dipertimbangkan &amp; dalam yurisdiksi pemerintah), institutional (dipertimbangkan serius), dan decision (segera diputuskan)."},
+{t:3,q:"Sebuah kondisi sosial baru menjadi &ldquo;masalah kebijakan&rdquo; apabila…",
+ o:["Terjadi berulang setiap tahun",
+    "Dianggap dapat diubah, ada pihak yang bertanggung jawab, dan tersedia solusi",
+    "Diliput media nasional selama seminggu",
+    "Diusulkan oleh anggota DPR"],a:1,
+ why:"Ini rumusan klasik dalam literatur agenda setting: kondisi menjadi masalah ketika ada rasa bisa diubah (mutable), ada otoritas yang bisa dimintai tanggung jawab, dan ada solusi yang tersedia. Liputan media dan usulan DPR adalah jalur, bukan definisi."},
+{t:3,q:"Dalam pendekatan WPR Bacchi, analisis dimulai dari…",
+ o:["Data statistik tentang besarnya masalah",
+    "Solusi/kebijakan yang ada, lalu dibaca balik untuk menemukan masalah yang diasumsikan",
+    "Wawancara dengan pembuat kebijakan",
+    "Perbandingan dengan negara lain"],a:1,
+ why:"Bacchi: &ldquo;what one proposes to do about something reveals what one thinks is problematic.&rdquo; Karena itu WPR mulai dari representasi solusi dalam kebijakan, bukan dari klaim masalah yang sudah mapan."},
+{t:3,q:"Pertanyaan WPR nomor 4 (&ldquo;apa yang dibiarkan tidak diproblematisasi&rdquo;) menyoroti…",
+ o:["Besarnya anggaran yang dialokasikan",
+    "Keheningan (silences) &mdash; hal yang tidak masuk representasi masalah",
+    "Jumlah aktor yang terlibat",
+    "Tingkat kepatuhan pelaksana"],a:1,
+ why:"Pertanyaan keempat WPR memeriksa silences: apa yang tidak dipersoalkan, dan apakah masalah bisa dipikirkan dengan cara lain. Contoh MBG: kemiskinan struktural, sanitasi, dan gizi ibu hamil tidak masuk representasi."},
+{t:3,q:"Punctuated equilibrium menjelaskan bahwa kebijakan berubah mendadak ketika…",
+ o:["Anggaran negara surplus",
+    "Atensi publik meluas dan citra kebijakan bergeser, menantang monopoli kebijakan",
+    "Pemilu digelar",
+    "Birokrasi menambah jumlah pegawai"],a:1,
+ why:"Baumgartner &amp; Jones: sistem cenderung stabil karena policy monopoly dan policy image yang mapan; perubahan cepat terjadi saat atensi meluas dan citra kebijakan bergeser sehingga monopoli itu runtuh."},
+{t:3,q:"Kasus keracunan MBG yang tidak menggeser citra kebijakan paling baik dijelaskan dengan…",
+ o:["Teori difusi kebijakan",
+    "Kekuasaan membentuk pemahaman: isu dibingkai sebagai masalah higiene dapur, bukan kegagalan desain",
+    "Incrementalism dalam formulasi",
+    "Bounded rationality pelaksana"],a:1,
+ why:"Focusing event hanya membuka peluang; yang menentukan arah adalah framing dan kekuasaan. Karena kasus dibingkai teknis (higiene dapur) dan kepemilikan isu ada pada pelaksana program, decision agenda tetap terkunci."},
+
+// --- Topik 4
+{t:4,q:"Lima elemen kunci formulasi kebijakan menurut slide Sesi 4 adalah…",
+ o:["Tujuan, teori perubahan, instrumen, target, rencana implementasi",
+    "Masalah, aktor, anggaran, jadwal, evaluasi",
+    "Visi, misi, strategi, program, indikator",
+    "Agenda, formulasi, adopsi, implementasi, evaluasi"],a:0,
+ why:"Slide merumuskannya sebagai: tujuan &rarr; model sebab-akibat (theory of change) &rarr; tools/alat &rarr; target &rarr; rencana implementasi, mengacu pembahasan Birkland tentang policy design."},
+{t:4,q:"Menurut tipologi Glouberman &amp; Zimmerman yang dipakai di kelas, masalah &ldquo;kompleks&rdquo; paling cocok dianalisis dengan…",
+ o:["Comprehensive rationality","Bounded rationality","Incrementalism","Mixed scanning"],a:2,
+ why:"Masalah sederhana (resep) &rarr; comprehensive; rumit/complicated (mesin) &rarr; bounded; kompleks/adaptif (mengasuh anak) &rarr; incrementalism, karena tidak ada resep tunggal dan setiap tindakan mengubah sistemnya."},
+{t:4,q:"Kritik Blomkamp dkk. (2017) yang dikutip di slide tentang praktik formulasi di Indonesia adalah…",
+ o:["Pembuat kebijakan terlalu banyak memakai data",
+    "Instrumen cenderung dipilih sebelum analisis kebijakan dilakukan",
+    "Formulasi selalu didahului konsultasi publik",
+    "Anggaran selalu menjadi dasar pemilihan instrumen"],a:1,
+ why:"Kutipannya: instrumen tampaknya tidak dirancang berdasarkan cara paling rasional untuk mencapai strategi, melainkan sudah dipilih sebelum analisis kebijakan berlangsung &mdash; menunjukkan formulasi bukan proses rasional murni."},
+{t:4,q:"Kritik utama terhadap incrementalism adalah…",
+ o:["Terlalu mahal secara anggaran",
+    "Terlalu mempertahankan status quo dan lambat menghadapi krisis",
+    "Tidak bisa dijelaskan secara ilmiah",
+    "Hanya berlaku di negara otoriter"],a:1,
+ why:"Dua kritik klasik: mempertahankan status quo (termasuk ketidakadilan yang sudah ada) dan lambat merespons situasi krisis. Dror menambahkan bahwa inkrementalisme hanya cocok bila kondisi tidak berubah drastis dan tidak ada teknologi baru."},
+
+// --- Topik 5
+{t:5,q:"Pandangan bottom-up dalam studi implementasi paling menekankan…",
+ o:["Kepatuhan sempurna pelaksana terhadap instruksi pusat",
+    "Diskresi street-level bureaucrats sebagai tempat kebijakan sesungguhnya dibentuk",
+    "Pentingnya sanksi hukum bagi pelaksana",
+    "Efisiensi anggaran implementasi"],a:1,
+ why:"Bottom-up, terkait Lipsky dan Brodkin, melihat pelaksana garda depan sebagai pembuat kebijakan riil: aturan bersifat umum dan ambigu, sehingga penerjemahan ke tindakan mikro adalah inti implementasi."},
+{t:5,q:"&ldquo;Implementation gap&rdquo; menurut Cairney berarti…",
+ o:["Jarak antara anggaran pusat dan daerah",
+    "Jarak antara ekspektasi pembuat kebijakan dan hasil sesungguhnya",
+    "Selisih jumlah pegawai pusat dan lapangan",
+    "Kesenjangan antara UU dan peraturan pelaksana"],a:1,
+ why:"Cairney memakai istilah ini untuk menggambarkan perbedaan antara apa yang diharapkan pembuat kebijakan dan apa yang benar-benar terjadi saat kebijakan dijalankan."},
+{t:5,q:"Hogwood &amp; Gunn menyebut tiga sumber kegagalan kebijakan, yaitu…",
+ o:["Bad execution, bad policy, bad luck",
+    "Korupsi, kolusi, nepotisme",
+    "Rendahnya anggaran, rendahnya SDM, rendahnya koordinasi",
+    "Kesalahan desain, kesalahan data, kesalahan komunikasi"],a:0,
+ why:"Tiga kategori itu memaksa analis tidak otomatis menyalahkan pelaksana: kegagalan bisa karena eksekusi buruk, kebijakan yang memang buruk, atau keberuntungan (faktor di luar kendali)."},
+{t:5,q:"Kasus food estate Merauke paling tepat dijelaskan sebagai…",
+ o:["Kegagalan diskresi street-level yang berlebihan",
+    "Kegagalan adaptasi terhadap konteks lokal oleh implementasi top-down",
+    "Keberhasilan inkrementalisme",
+    "Contoh policy diffusion dari Brasil"],a:1,
+ why:"Implementer bekerja kaku dan berorientasi target pembukaan lahan, mengabaikan ekosistem gambut/rawa asam dan pangan subsisten Marind-Anim. Ini contoh implementasi yang mengabaikan konteks &mdash; bukan soal diskresi berlebihan."},
+
+// --- Topik 6
+{t:6,q:"Tiga komponen administrative burden menurut Herd &amp; Moynihan adalah…",
+ o:["Biaya politik, biaya ekonomi, biaya sosial",
+    "Learning costs, compliance costs, psychological costs",
+    "Biaya administrasi, biaya transportasi, biaya waktu",
+    "Red tape, green tape, blue tape"],a:1,
+ why:"Table 1.1 dalam buku mereka membagi beban menjadi learning (memahami program &amp; kelayakan), compliance (dokumen, formulir, biaya, tuntutan petugas), dan psychological (stigma, kehilangan otonomi, stres)."},
+{t:6,q:"Yang membedakan administrative burden dari red tape adalah…",
+ o:["Beban hanya terjadi di negara berkembang",
+    "Red tape secara definisi adalah aturan yang tidak menjalankan tujuan sah, sedangkan beban bisa melayani tujuan sah",
+    "Beban hanya soal uang, red tape soal waktu",
+    "Tidak ada bedanya"],a:1,
+ why:"Bozeman mendefinisikan red tape sebagai aturan yang membebani tanpa menjalankan tujuan sah &mdash; jadi buruk secara definisi. Herd &amp; Moynihan menolak asumsi itu untuk burden: verifikasi bisa sah (mis. mencegah penipuan), yang penting ditimbang jujur."},
+{t:6,q:"Pernyataan &ldquo;beban bersifat distributif&rdquo; berarti…",
+ o:["Beban dibagi rata ke semua warga",
+    "Beban paling berat menimpa kelompok yang paling membutuhkan bantuan",
+    "Beban hanya dirasakan pejabat",
+    "Beban berbeda antar-kementerian"],a:1,
+ why:"Herd &amp; Moynihan menunjukkan program yang diarahkan ke orang miskin cenderung memiliki beban terbesar &mdash; sehingga beban memperparah ketimpangan yang justru ingin dikurangi program tersebut."},
+{t:6,q:"Syarat e-KTP untuk memilih paling tepat dianalisis sebagai…",
+ o:["Bentuk koersi dalam difusi kebijakan",
+    "Beban administratif yang memediasi akses hak politik warga",
+    "Contoh policy learning",
+    "Bentuk evaluasi argumentatif"],a:1,
+ why:"Hak memilih dijamin, tetapi pelaksanaannya lewat syarat administratif yang gagal dipenuhi negara (blangko kosong, antrean). Akibatnya kelompok marginal kehilangan hak pilih bukan karena dilarang, tetapi karena tidak terlayani."},
+
+// --- Topik 7
+{t:7,q:"Perbedaan pokok evaluasi rasionalistik dan argumentatif adalah…",
+ o:["Rasionalistik memakai data; argumentatif tidak memakai data sama sekali",
+    "Rasionalistik mengukur dengan kriteria jelas; argumentatif menilai lewat pertukaran argumen dan perspektif",
+    "Rasionalistik dilakukan pemerintah; argumentatif oleh media",
+    "Rasionalistik ex ante; argumentatif ex post"],a:1,
+ why:"Keduanya ex post. Bedanya: rasionalistik berusaha menghasilkan pengetahuan apolitik lewat ukuran dan data; argumentatif mengakui evaluasi penuh nilai dan berusaha memperluas debat terinformasi."},
+{t:7,q:"Dimensi <i>political</i> dalam evaluasi menyangkut…",
+ o:["Efisiensi anggaran dan ketepatan target",
+    "Bagaimana kebijakan dan pembuatnya direpresentasikan &amp; dinilai di arena politik",
+    "Jumlah pegawai yang terlibat",
+    "Kecepatan pencairan dana"],a:1,
+ why:"Bovens dkk. membedakan dimensi programmatic (efektivitas, efisiensi, resiliensi) dari political (simbol, emosi, ideologi, legitimasi, blame). Keduanya bisa tidak sinkron."},
+{t:7,q:"&ldquo;Mobilization of bias&rdquo; dalam evaluasi berarti…",
+ o:["Evaluator memihak karena dibayar",
+    "Institusi evaluasi mengatur sebagian kelompok masuk dan sebagian keluar dari proses",
+    "Data evaluasi dipalsukan",
+    "Evaluasi hanya dilakukan saat kampanye"],a:1,
+ why:"Konsep Schattschneider yang dipakai Bovens dkk.: bias tidak selalu berupa kecurangan individu, tetapi efek institusional &mdash; aturan main evaluasi membuat kepentingan tertentu terwakili dan yang lain tidak."},
+{t:7,q:"Kasus relokasi Ciliwung menunjukkan bahwa…",
+ o:["Evaluasi teknis selalu menentukan hasil politik",
+    "Kriteria keberhasilan berbeda karena kepentingan dan kewenangan aktor berbeda",
+    "Warga tidak punya kriteria sendiri",
+    "Pemerintah tidak melakukan evaluasi"],a:1,
+ why:"Pemerintah mengukur dari jumlah warga yang direlokasi; warga mengukur dari kelayakan dan keterjangkauan hunian baru. Kewenangan formal pemerintah membuat pandangannya dominan &mdash; ini tepat contoh dimensi argumentatif dan relasi kuasa."},
+
+// --- Topik 8
+{t:8,q:"Empat pertanyaan kerangka policy learning menurut Moyson dkk. adalah…",
+ o:["Who learns? What? How? What is the effect?",
+    "When? Where? Why? How much?",
+    "Input, proses, output, outcome",
+    "Apa, siapa, kapan, berapa biaya"],a:0,
+ why:"Kerangka ini diadaptasi dari Bennett &amp; Howlett, Howlett &amp; Cashore, serta Dunlop &amp; Radaelli: siapa yang belajar, apa yang dipelajari, bagaimana belajarnya, dan apa efeknya terhadap kebijakan."},
+{t:8,q:"Hubungan antara policy learning dan policy change paling tepat digambarkan sebagai…",
+ o:["Hubungan otomatis: belajar selalu mengubah kebijakan",
+    "Tidak ada hubungan sama sekali",
+    "Bersyarat: bisa mengubah, tidak mengubah, atau justru memperkuat kebijakan lama",
+    "Berlaku hanya pada kebijakan lingkungan"],a:2,
+ why:"Moyson dkk. menunjukkan tiga kemungkinan hasil, termasuk pembelajaran yang dipakai membenarkan kebijakan lama (motivated reasoning). Bahkan perubahan paradigmatik cepat bisa terjadi tanpa pembelajaran."},
+{t:8,q:"Pembelajaran yang terjadi pada satu kementerian termasuk level…",
+ o:["Mikro","Meso","Makro","Meta"],a:1,
+ why:"Meso adalah level organisasi atau jaringan: bagaimana pengetahuan dibagikan dan diperdebatkan dalam organisasi/koalisi. Mikro = individu; makro = sistem dan lintas unit pemerintahan."},
+
+// --- Topik 9
+{t:9,q:"Temuan utama Soss tentang penerima AFDC adalah…",
+ o:["Mereka lebih aktif secara politik karena bergantung pada negara",
+    "Mereka lebih kecil kemungkinannya memilih dibanding warga serupa setelah kontrol demografi",
+    "Mereka sama aktifnya dengan penerima SSDI",
+    "Mereka hanya aktif di tingkat lokal"],a:1,
+ why:"Soss menemukan partisipasi pemilih penerima AFDC jauh lebih rendah, sementara penerima SSDI tidak berbeda dari warga lain. Karena karakteristik demografi dikontrol, penjelasannya adalah pengalaman program &mdash; bukan sifat bawaan penerima."},
+{t:9,q:"Dua alasan warga menarik diri menurut Soss adalah…",
+ o:["Kemiskinan dan kurang pendidikan",
+    "Futility (bersuara sia-sia) dan vulnerability (bersuara berisiko)",
+    "Tidak ada informasi dan tidak ada waktu",
+    "Tidak ada kandidat yang mewakili dan tidak ada transportasi"],a:1,
+ why:"Dari wawancara: penerima AFDC belajar bahwa keluhan tidak mengubah apa pun (futility) dan bahwa mengeluh bisa memicu retribusi pada bantuan mereka (vulnerability). Keduanya membuat diam menjadi pilihan rasional."},
+{t:9,q:"Perbedaan AFDC dan SSDI menurut Soss terletak pada…",
+ o:["Besarnya manfaat yang diterima",
+    "Desain institusional: kontrol caseworker &amp; review rutin vs prosedur berbasis aturan &amp; inisiatif peserta",
+    "Jumlah penerima di tiap negara bagian",
+    "Tahun mulai programnya"],a:1,
+ why:"AFDC: means-tested, caseworker, review rutin, diskresi besar &mdash; warga belajar bahwa agensi adalah ancaman. SSDI: asuransi sosial, berbasis aturan, peserta sebagai inisiator &mdash; warga belajar bahwa lembaga bisa merespons."},
+{t:9,q:"&ldquo;Spillover effect&rdquo; dalam pembelajaran warga berarti…",
+ o:["Bantuan sosial menambah beban anggaran negara",
+    "Pelajaran dari satu program menyebar menjadi pandangan umum tentang pemerintah",
+    "Kebijakan satu sektor menular ke sektor lain",
+    "Warga berpindah partai politik"],a:1,
+ why:"Soss menunjukkan warga menggeneralisasi: pengalaman dengan agensi kesejahteraan menjadi penilaian tentang &ldquo;pemerintah&rdquo; secara keseluruhan. Itulah jembatan dari pengalaman program ke orientasi politik luas."},
+
+// --- Topik 10
+{t:10,q:"Definisi krisis (Rosenthal dkk.) mencakup tiga unsur, yaitu…",
+ o:["Ancaman, urgensi, ketidakpastian",
+    "Bencana, korban, biaya",
+    "Kegagalan pasar, kegagalan negara, kegagalan masyarakat",
+    "Darurat, darurat sipil, darurat militer"],a:0,
+ why:"Krisis = ancaman terhadap nilai penting + urgensi untuk bertindak + ketidakpastian tentang situasi dan pilihan tindakan. Definisi ini dipakai Weible dkk. untuk membaca COVID-19."},
+{t:10,q:"Evaluasi respons krisis yang memisahkan decision, process, dan politics berguna karena…",
+ o:["Menentukan siapa yang harus dipenjara",
+    "Mengakui kebijakan bisa berhasil di satu aspek dan gagal di aspek lain (mixed trajectory)",
+    "Mengurangi anggaran krisis",
+    "Menyederhanakan krisis menjadi satu angka"],a:1,
+ why:"Weible dkk. menegaskan penilaian keberhasilan/kegagalan harus dipecah: keputusan bisa tepat, prosesnya kacau, dan politiknya merusak &mdash; atau sebaliknya. Satu label &ldquo;gagal&rdquo; menutupi variasi itu."},
+{t:10,q:"Pernyataan yang paling tepat tentang politik dalam krisis adalah…",
+ o:["Krisis menghapus politik karena semua pihak bersatu",
+    "Krisis mempercepat dan memperbesar politik yang sudah ada",
+    "Krisis hanya soal teknis epidemiologi",
+    "Politik hanya muncul setelah krisis berakhir"],a:1,
+ why:"Framing contests, blame games, dan penggunaan emosi untuk legitimasi menunjukkan politik tidak hilang &mdash; ia justru lebih terlihat karena atensi, urgensi, dan taruhan meningkat."},
+
+// --- Topik 11
+{t:11,q:"Technical bias dan issue bias dibedakan oleh…",
+ o:["Technical bias soal metode ilmiah; issue bias soal nilai &amp; representasi yang tersembunyi",
+    "Technical bias terjadi di negara maju; issue bias di negara berkembang",
+    "Technical bias soal anggaran; issue bias soal data",
+    "Keduanya sama"],a:0,
+ why:"Technical bias melanggar scientific fidelity (cherry-picking, manipulasi). Issue bias melanggar democratic representation: bukti menggeser debat ke isu tertentu secara tidak transparan sehingga nilai lain tersembunyi."},
+{t:11,q:"Pertanyaan &ldquo;works to do what?&rdquo; menunjuk pada…",
+ o:["Pentingnya memilih metode penelitian yang tepat",
+    "Efektivitas sesuatu tidak otomatis berarti sesuatu itu penting secara sosial",
+    "Besarnya sampel penelitian",
+    "Siapa yang membiayai penelitian"],a:1,
+ why:"Contoh Parkhurst: Viagra punya bukti paling kuat, tetapi bukan prioritas kesehatan publik. Bukti menjawab &ldquo;apakah berhasil&rdquo;, bukan &ldquo;apakah layak diprioritaskan masyarakat&rdquo;."},
+{t:11,q:"&ldquo;Appropriate evidence&rdquo; menurut Parkhurst mensyaratkan…",
+ o:["Hanya bukti dari RCT",
+    "Bukti menyentuh kepentingan sosial yang dipertaruhkan, berguna untuk tujuan kebijakan, dan berlaku di konteks lokal",
+    "Bukti yang disetujui pemerintah",
+    "Bukti yang paling murah dikumpulkan"],a:1,
+ why:"Tiga syarat itu menyeimbangkan rigor dengan relevansi: bukti harus terkait nilai yang dipertaruhkan, dikonstruksi agar berguna untuk keputusan, dan valid di konteks penerapannya (bukan sekadar valid di tempat penelitian)."},
+{t:11,q:"Dalam kasus MBG, &ldquo;yang diukur adalah porsi, penerima, dan jumlah dapur, bukan dampak gizi dan keselamatan&rdquo; paling tepat disebut…",
+ o:["Technical bias","Issue bias","Confirmation bias","Sampling bias"],a:1,
+ why:"Metodenya bisa saja rapi, tetapi pilihan indikator menggeser perhatian publik ke hal yang mudah dihitung dan menjauh dari nilai yang paling penting (gizi, keselamatan). Itu ciri issue bias."},
+
+// --- Topik 12
+{t:12,q:"Empat mekanisme policy diffusion menurut Shipan &amp; Volden adalah…",
+ o:["Learning, competition, coercion, socialization",
+    "Imitasi, adaptasi, adopsi, evaluasi",
+    "Push, pull, linkage, exchange",
+    "Regulasi, subsidi, pajak, layanan"],a:0,
+ why:"Learning (belajar dari eksperimen adopter awal), competition (bersaing menarik bisnis/pajak), coercion (sanksi, kondisi pinjaman, preemption), socialization (norma perilaku baik menyebar)."},
+{t:12,q:"Perbedaan diffusion dan transfer paling tepat adalah…",
+ o:["Diffusion kuantitatif-makro (pola adopsi); transfer kualitatif-mikro (proses, agen, derajat adaptasi)",
+    "Diffusion hanya antarnegara; transfer hanya antardaerah",
+    "Diffusion terjadi tanpa aktor; transfer selalu dipaksakan",
+    "Tidak ada bedanya"],a:0,
+ why:"Walker memulai tradisi diffusion dengan pertanyaan pola (kapan, di mana, berapa banyak yang mengadopsi); Rose serta Dolowitz &amp; Marsh memulai tradisi transfer dengan pertanyaan proses (siapa membawa apa, dari mana, dengan adaptasi sebesar apa)."},
+{t:12,q:"Tradisi <i>policy mobilities</i> menekankan bahwa kebijakan…",
+ o:["Berpindah secara linear dari A ke B",
+    "Dirakit, dibongkar, dan dirakit ulang (assemblage) saat berpindah",
+    "Hanya berubah karena paksaan",
+    "Selalu sama di mana pun diterapkan"],a:1,
+ why:"McCann &amp; Ward menolak gagasan bahwa kebijakan berpindah utuh; kebijakan dimobilisasi oleh aktor, dimaknai ulang, dan bermutasi. Itu sebabnya tradisi ini memakai metode etnografi &ldquo;follow the policy&rdquo;."},
+{t:12,q:"TransJakarta paling tepat diklasifikasikan sebagai…",
+ o:["Transfer pada fase awal, lalu diffusion ketika menyebar ke kota lain",
+    "Coercion dari Bank Dunia",
+    "Socialization tanpa agen",
+    "Mobilities tanpa transfer"],a:0,
+ why:"Kunjungan Sutiyoso ke Bogotá (2003) dan adopsi 2004 adalah transfer dengan learning; penyebaran BRT ke kota lain kemudian membentuk pola yang bisa dianalisis sebagai difusi. Klasifikasi tergantung pertanyaan yang diajukan."},
+
+// --- Topik 13
+{t:13,q:"Menurut Cairney, &ldquo;policy analysis is a political act&rdquo; karena…",
+ o:["Analis selalu anggota partai",
+    "Memilih siapa yang terlibat &amp; pengetahuan siapa yang dihitung adalah keputusan yang mendistribusikan keuntungan",
+    "Analisis selalu diminta pemerintah",
+    "Data selalu politis"],a:1,
+ why:"Cairney Ch.8 membuka dengan kalimat itu: pertanyaan siapa yang dilibatkan dalam analisis bukan pertanyaan teknis, melainkan pilihan tentang bentuk pengetahuan dan kepentingan mana yang dihargai."},
+{t:13,q:"Perbedaan evidence-based policymaking dan co-production menurut Cairney terletak pada…",
+ o:["Yang pertama memakai data, yang kedua tidak",
+    "Yang pertama menekankan sintesis bukti oleh pakar; yang kedua deliberasi luas dengan pengalaman &amp; nilai",
+    "Yang pertama untuk negara maju, yang kedua untuk negara berkembang",
+    "Yang pertama di parlemen, yang kedua di universitas"],a:1,
+ why:"EBP: kelompok kecil pakar menyintesis bukti, hierarki bukti, model diterapkan seragam. Co-production: kelompok lebih luas berdialog, pengetahuan ilmiah berdampingan dengan pengalaman, suara komunitas, dan nilai normatif."},
+{t:13,q:"Pernyataan yang paling sesuai dengan posisi Cairney tentang dampak analisis adalah…",
+ o:["Analisis yang baik selalu langsung mengubah kebijakan",
+    "Analisis lebih sering &ldquo;menerangi&rdquo; cara berpikir aktor daripada menentukan keputusan langsung",
+    "Analisis tidak pernah berpengaruh",
+    "Analisis hanya berguna untuk opini publik"],a:1,
+ why:"Mengikuti Weiss: bukti lebih sering bekerja lewat enlightenment &mdash; mengubah cara aktor memahami masalah secara bertahap &mdash; daripada model linear yang langsung masuk ke pilihan kebijakan."}
+];
+
+/* ============================================================
+   FLASHCARD
+   ============================================================ */
+const CARDS = [
+{t:1,f:"Kebijakan publik",b:"Merujuk pada tujuan, keputusan, program/tindakan, output, outcome, dan proses sekaligus. Mencakup bagaimana keputusan terbentuk, bekerja, dan berkonsekuensi &mdash; bukan hanya keputusan pemerintah."},
+{t:1,f:"Policy cycle (stages model)",b:"Problem &rarr; agenda setting &rarr; formulasi &rarr; legitimasi/adopsi &rarr; implementasi &rarr; evaluasi &rarr; maintenance/change/termination. Peta analisis, bukan teritori."},
+{t:1,f:"Comprehensive rationality",b:"Model ideal: definisikan masalah, susun tujuan, daftar semua alternatif, kumpulkan informasi lengkap, perkirakan semua konsekuensi, pilih yang optimal. Standar normatif, tidak realistis."},
+{t:1,f:"Bounded rationality (Simon)",b:"Keterbatasan informasi, waktu, dan kapasitas kognitif membuat aktor memilih solusi yang 'cukup baik' (satisficing), bukan optimal."},
+{t:1,f:"Incrementalism (Lindblom)",b:"Kebijakan bergerak bertahap dari kebijakan yang sudah ada; mengutamakan konsensus dan menghindari perubahan besar. Kuat untuk stabilitas, lemah saat krisis."},
+{t:2,f:"'It depends' (Tilly & Goodin)",b:"Jawaban jujur ilmu politik: hasil bergantung konteks. Bukan menyerah, tetapi mengarahkan pertanyaan 'tergantung pada apa?' yang bisa dijawab lewat mekanisme."},
+{t:2,f:"Tiga efek konteks",b:"Konteks memengaruhi (1) pemahaman analis, (2) bukti yang tersedia, (3) proses politik itu sendiri."},
+{t:2,f:"Mekanisme environmental / cognitive / relational",b:"Environmental: pengaruh eksternal pada kondisi. Cognitive: perubahan persepsi/pemahaman. Relational: perubahan koneksi antar orang/kelompok."},
+{t:2,f:"Relational realism",b:"Ontologi yang menempatkan relasi, transaksi, dan jaringan &mdash; bukan individu atau struktur semata &mdash; sebagai bahan dasar kehidupan sosial."},
+{t:3,f:"Empat level agenda",b:"Universe (semua isu) &rarr; systemic (layak dipertimbangkan) &rarr; institutional (dipertimbangkan serius) &rarr; decision (segera diputuskan)."},
+{t:3,f:"Focusing event (Birkland)",b:"Kejadian mendadak, langka, berbahaya, yang menarik perhatian media &amp; publik hampir bersamaan; membuka jendela kesempatan untuk perubahan kebijakan."},
+{t:3,f:"Non-decision making",b:"Wajah kedua kekuasaan: mencegah isu masuk agenda sama sekali, sehingga konflik tidak pernah terjadi secara terbuka."},
+{t:3,f:"Punctuated equilibrium",b:"Kebijakan lama stabil karena monopoli kebijakan dan citra kebijakan; berubah mendadak ketika atensi meluas dan citra bergeser."},
+{t:3,f:"WPR (Bacchi)",b:"What's the Problem Represented to be: kebijakan memproduksi masalah. Enam pertanyaan: representasi, presuposisi, genealogi, silences, efek, kontestasi."},
+{t:4,f:"Lima elemen formulasi",b:"Tujuan &rarr; teori perubahan (model sebab-akibat) &rarr; instrumen/tools &rarr; target &rarr; rencana implementasi."},
+{t:4,f:"Sederhana / rumit / kompleks",b:"Sederhana (resep) &rarr; comprehensive rationality; rumit (mesin) &rarr; bounded; kompleks (mengasuh anak) &rarr; incrementalism."},
+{t:4,f:"Mixed scanning (Etzioni)",b:"Gabungan: tinjauan luas untuk memetakan masalah, lalu analisis mendalam hanya pada isu yang dianggap penting."},
+{t:5,f:"Street-level bureaucrat (Lipsky)",b:"Pelaksana garda depan &mdash; guru, nakes, petugas sosial &mdash; yang diskresinya sehari-hari menentukan kebijakan riil yang dialami warga."},
+{t:5,f:"Implementation gap",b:"Jarak antara ekspektasi pembuat kebijakan dan hasil sesungguhnya saat kebijakan dijalankan (Cairney)."},
+{t:5,f:"Tiga sumber kegagalan (Hogwood & Gunn)",b:"Bad execution (eksekusi buruk), bad policy (kebijakan memang buruk), bad luck (faktor di luar kendali)."},
+{t:5,f:"Tujuh alasan kegagalan implementasi",b:"Tujuan tidak jelas; dianggap otomatis; sumber daya tidak ada; aparat tidak terampil/tidak patuh; ketergantungan pihak lain; dukungan kelompok berpengaruh hilang; kondisi di luar kendali."},
+{t:6,f:"Administrative burden",b:"Pengalaman warga atas pelaksanaan kebijakan sebagai memberatkan: biaya belajar, kepatuhan, dan psikologis. Konsekuensial, distributif, dikonstruksi."},
+{t:6,f:"Learning costs",b:"Waktu dan usaha untuk mengetahui program, apakah dirinya layak, manfaat apa yang tersedia, syarat, dan cara mengaksesnya."},
+{t:6,f:"Compliance costs",b:"Menyediakan dokumen/informasi, biaya finansial (fee, perjalanan, pengacara), serta menghindari atau merespons tuntutan diskresioner administrator."},
+{t:6,f:"Psychological costs",b:"Stigma, kehilangan otonomi karena pengawasan intrusif, frustrasi menghadapi prosedur tak adil, stres karena ketidakpastian."},
+{t:6,f:"Red tape (Bozeman)",b:"Aturan dan prosedur yang tetap berlaku dan membebani tetapi tidak menjalankan tujuan sah yang dimaksudkan aturan itu."},
+{t:7,f:"Evaluasi ex post",b:"Penilaian kekuatan dan kelemahan kebijakan setelah dijalankan &mdash; berbeda dari analisis ex ante yang menilai alternatif sebelum dipilih."},
+{t:7,f:"Rasionalistik vs argumentatif",b:"Rasionalistik: ukuran jelas, data, biaya-manfaat, target vs hasil. Argumentatif: pertukaran argumen, perspektif, dan nilai banyak pihak."},
+{t:7,f:"Programmatic vs political",b:"Programmatic: efektivitas, efisiensi, resiliensi. Political: legitimasi, simbol, emosi, opini, blame. Keduanya bisa tidak sinkron."},
+{t:7,f:"Blame game",b:"Saling menyalahkan antaraktor begitu kebijakan dilabeli gagal: siapa bertanggung jawab, siapa diganti, siapa mengompensasi korban."},
+{t:8,f:"Policy learning",b:"Penyesuaian pemahaman dan keyakinan terkait kebijakan publik (Dunlop & Radaelli) &mdash; perubahan di kepala aktor."},
+{t:8,f:"Who, what, how, effect",b:"Empat pertanyaan kerangka Moyson dkk.: siapa belajar, apa yang dipelajari, bagaimana, dan apa efeknya terhadap kebijakan."},
+{t:8,f:"Mikro / meso / makro learning",b:"Mikro: individu ('puzzling'). Meso: organisasi/jaringan. Makro: sistem, lintas unit pemerintahan, terkait difusi/transfer."},
+{t:9,f:"Policy feedback (Soss)",b:"Kebijakan mengubah politik berikutnya: desain &rarr; pengalaman warga &rarr; keyakinan &rarr; tindakan politik."},
+{t:9,f:"AFDC vs SSDI",b:"AFDC: means-tested, caseworker, review rutin, diskresi besar. SSDI: asuransi sosial, berbasis aturan, inisiatif peserta. Desain berbeda &rarr; pelajaran politik berbeda."},
+{t:9,f:"Internal vs external efficacy",b:"Internal: keyakinan atas kemampuan diri memahami &amp; berpartisipasi. External: keyakinan bahwa pemerintah mendengar dan merespons."},
+{t:9,f:"Futility dan vulnerability",b:"Dua alasan warga menarik diri: bersuara dianggap sia-sia, dan bersuara dianggap berisiko memicu retribusi pada bantuan."},
+{t:10,f:"Krisis (Rosenthal dkk.)",b:"Ancaman terhadap nilai penting + urgensi untuk bertindak + ketidakpastian tentang situasi dan pilihan tindakan."},
+{t:10,f:"Decision / process / politics",b:"Tiga aspek evaluasi krisis (Weible dkk.): kualitas keputusan, kualitas proses, dan konsekuensi politik &mdash; bisa mixed trajectory."},
+{t:10,f:"Transboundary crisis",b:"Krisis yang melampaui batas wilayah, sektor, dan yurisdiksi &mdash; mendorong sekaligus menantang kolaborasi."},
+{t:11,f:"Evidence-based policy",b:"Gagasan bahwa kebijakan harus mengikuti bukti ilmiah terbaik, dengan hierarki bukti ala kedokteran klinis (RCT, meta-analisis)."},
+{t:11,f:"Technical bias",b:"Bukti dipakai dengan cara melanggar praktik ilmiah terbaik &mdash; cherry-picking, manipulasi, mengabaikan bukti relevan. Soal scientific fidelity."},
+{t:11,f:"Issue bias",b:"Penggunaan bukti menggeser debat ke isu tertentu secara tidak transparan, sehingga nilai sosial lain tersembunyi. Soal democratic representation."},
+{t:11,f:"'Works to do what?'",b:"Bukti bahwa sesuatu efektif tidak berarti sesuatu itu penting secara sosial. Viagra punya bukti terkuat, bukan prioritas kesehatan publik."},
+{t:11,f:"Appropriate evidence",b:"Bukti yang menyentuh berbagai kepentingan sosial yang dipertaruhkan, dikonstruksi paling berguna untuk tujuan kebijakan, dan berlaku di konteks lokal."},
+{t:12,f:"Policy diffusion",b:"Ketika keputusan satu pemerintah mengadopsi inovasi dipengaruhi oleh pilihan pemerintah lain (Simmons, Dobbin & Garrett)."},
+{t:12,f:"Empat mekanisme difusi",b:"Learning (belajar dari pengalaman), competition (bersaing), coercion (paksaan), socialization (norma menyebar)."},
+{t:12,f:"Empat tradisi pergerakan kebijakan",b:"Diffusion (pola), transfer (proses), circulation (jaringan/translasi), mobilities (assemblage/mutasi)."},
+{t:12,f:"Lesson-drawing (Rose)",b:"Belajar dari pengalaman yurisdiksi lain untuk memecahkan masalah sendiri &mdash; dasar tradisi policy transfer."},
+{t:13,f:"Co-production of knowledge",b:"Deliberasi luas antara pembuat kebijakan, pakar, dan warga; pengetahuan ilmiah berdampingan dengan pengalaman dan nilai normatif."},
+{t:13,f:"Enlightenment (Weiss)",b:"Bukti lebih sering mengubah cara aktor memahami masalah secara bertahap daripada langsung menentukan pilihan kebijakan."}
+];
+</script>
+<script>
+/* ============================================================
+   DATA LISAN (jawaban model ringkas)
+   ============================================================ */
+const LISAN = [
+{t:1,q:"Apa itu kebijakan publik?",a:"Kebijakan publik lebih luas dari peraturan pemerintah: ia mencakup tujuan, keputusan, program, output, outcome, dan proses. Yang penting: bagaimana keputusan terbentuk, bekerja, dan berkonsekuensi. Contohnya bantuan sosial: membaca aturannya saja tidak cukup &mdash; kita harus tahu siapa dianggap miskin, siapa masuk daftar, dan apa yang dialami warga.",p:"Definisi &rarr; contoh &rarr; simpulan"},
+{t:1,q:"Apa beda bounded rationality dan incrementalism?",a:"Bounded rationality (Simon) soal keterbatasan kognitif: aktor memilih yang cukup baik, bukan optimal. Incrementalism (Lindblom) soal strategi politik: bergerak sedikit dari kebijakan lama demi konsensus. Dua dimensi berbeda &mdash; yang satu menjelaskan keterbatasan, yang lain pola keputusan.",p:"Bandingkan &rarr; bedakan dimensi"},
+{t:2,q:"Mengapa jawaban ilmu politik sering 'it depends'?",a:"Karena hasil politik bergantung konteks. Tilly & Goodin menunjukkan konteks memengaruhi pemahaman analis, bukti yang tersedia, dan proses politik itu sendiri. Tapi itu bukan menyerah: kita bisa menanyakan 'tergantung pada apa' lewat mekanisme &mdash; environmental, cognitive, relational.",p:"Posisi &rarr; tokoh &rarr; contoh"},
+{t:3,q:"Jelaskan agenda setting dalam empat level.",a:"Universe (semua isu), systemic (layak dipertimbangkan, dalam yurisdiksi pemerintah), institutional (dipertimbangkan serius), decision (segera diputuskan). Semakin ke bawah semakin sedikit yang lolos, karena atensi pemerintah langka. Contoh MBG: gizi lama ditangani teknis, naik ke decision agenda setelah janji kampanye 2024.",p:"Daftar &rarr; arti tiap level &rarr; contoh"},
+{t:3,q:"Apa enam pertanyaan WPR?",a:"Satu: masalah direpresentasikan menjadi apa. Dua: presuposisi dan asumsi apa yang menopang. Tiga: bagaimana representasi itu terbentuk secara historis. Empat: apa yang dibiarkan tidak diproblematisasi, di mana keheningannya. Lima: efek apa yang dihasilkan, termasuk efek hidup. Enam: bagaimana representasi diproduksi dan bagaimana bisa digugat.",p:"Enumerasi + penjelasan singkat tiap butir"},
+{t:4,q:"Apa lima elemen formulasi kebijakan?",a:"Tujuan, teori perubahan (model sebab-akibat), instrumen, target, dan rencana implementasi. Tujuannya sering ambigu dan bertentangan, dan instrumen kadang dipilih sebelum analisis &mdash; seperti dikritik Blomkamp dkk. untuk kasus Indonesia.",p:"Daftar &rarr; masalah praktiknya"},
+{t:5,q:"Bandingkan implementasi top-down dan bottom-up.",a:"Top-down menuntut kepatuhan sempurna pada niat pusat. Bottom-up melihat pelaksana garda depan sebagai pembuat kebijakan riil: aturan selalu umum dan ambigu, sehingga diskresi harian menentukan apa yang benar-benar terjadi. Contoh kontras: food estate Merauke yang kaku dan gagal versus reformasi PT KAI yang menyesuaikan dengan lapangan.",p:"Definisi dua kubu &rarr; contoh kontras"},
+{t:6,q:"Apa tiga komponen beban administratif?",a:"Learning (memahami program dan kelayakan), compliance (dokumen, formulir, biaya, tuntutan petugas), dan psychological (stigma, kehilangan otonomi, stres). Herd & Moynihan menekankan beban itu konsekuensial, distributif, dan dikonstruksi &mdash; dan bisa dipakai sebagai policymaking by other means. Contoh: PKH dan syarat e-KTP untuk memilih.",p:"Definisi &rarr; tiga komponen &rarr; sifat &rarr; contoh"},
+{t:7,q:"Bandingkan evaluasi rasionalistik dan argumentatif.",a:"Rasionalistik mengukur dengan kriteria jelas, data, biaya-manfaat, target versus hasil; tujuannya pengetahuan apolitik. Argumentatif menilai lewat diskusi dan perspektif banyak pihak; evaluasi dianggap penuh nilai. Contohnya relokasi Ciliwung: pemerintah mengukur jumlah relokasi, warga mengukur kelayakan hunian.",p:"Definisi &rarr; contoh &rarr; kapan masing-masing"},
+{t:8,q:"Apakah policy learning menyebabkan policy change?",a:"Tidak otomatis. Moyson dkk. menunjukkan tiga kemungkinan: learning mengubah kebijakan, tidak mengubahnya karena kepentingan politik mengunci, atau justru memperkuat kebijakan lama lewat motivated reasoning. Jadi hubungannya bersyarat; kerangkanya who, what, how, effect.",p:"Jawab bersyarat &rarr; tiga kemungkinan"},
+{t:9,q:"Apa temuan utama Soss tentang AFDC dan SSDI?",a:"AFDC &mdash; means tested, caseworker, review rutin &mdash; mengajari warga bahwa agensi adalah ancaman, sehingga mereka diam karena bersuara sia-sia dan berisiko. SSDI &mdash; asuransi sosial berbasis aturan &mdash; mengajari bahwa lembaga bisa merespons. Statistiknya: penerima AFDC jauh lebih kecil kemungkinan memilih, sedangkan SSDI tidak berbeda dari warga lain.",p:"Desain &rarr; pelajaran &rarr; bukti &rarr; makna"},
+{t:10,q:"Apa tiga unsur krisis?",a:"Ancaman terhadap nilai penting, urgensi untuk bertindak, dan ketidakpastian. COVID-19 memenuhi ketiganya. Yang penting: krisis tidak menghapus politik &mdash; ia mempercepatnya, terlihat dari framing contest, blame game, dan penggunaan emosi untuk legitimasi.",p:"Definisi &rarr; contoh &rarr; poin analitis"},
+{t:11,q:"Beda technical bias dan issue bias?",a:"Technical bias: bukti dipakai dengan cara melanggar praktik ilmiah terbaik &mdash; masalah politisasi sains. Issue bias: penggunaan bukti menggeser debat ke isu tertentu secara tidak transparan &mdash; masalah depolitisasi nilai. Contoh MBG: data keracunan berbeda antarlembaga (technical); yang diukur porsi bukan keselamatan (issue).",p:"Definisi &rarr; dua contoh"},
+{t:12,q:"Sebutkan empat mekanisme difusi.",a:"Learning &mdash; belajar dari pengalaman pemerintah lain. Competition &mdash; bersaing menarik bisnis dan basis pajak. Coercion &mdash; paksaan lewat sanksi atau kondisi bantuan. Socialization &mdash; norma tentang perilaku pemerintah yang baik menyebar. Contoh: TransJakarta belajar dari Bogotá; PKH dari Bolsa Família.",p:"Daftar &rarr; satu contoh per butir"},
+{t:9,q:"Apa beda internal dan external efficacy?",a:"Internal: keyakinan bahwa aku mampu memahami dan ikut politik. External: keyakinan bahwa pemerintah mau dan mampu merespons. Di AFDC, prosedur panjang menurunkan external efficacy; di Head Start, policy council partisipatif justru menaikkan internal efficacy. Lewat spillover, pengalaman satu program menjadi penilaian umum tentang negara.",p:"Dua definisi &rarr; dua contoh &rarr; mekanisme"},
+{t:3,q:"Apa itu focusing event, dan apakah cukup untuk mengubah kebijakan?",a:"Kejadian mendadak, langka, berbahaya, yang menarik perhatian media dan publik hampir bersamaan &mdash; menurut Birkland ia membuka jendela kesempatan. Tapi tidak cukup: kasus keracunan MBG adalah focusing event besar, namun tidak menggeser citra kebijakan karena dibingkai sebagai masalah higiene dapur. Jadi syarat perlu, bukan syarat cukup.",p:"Definisi &rarr; contoh &rarr; batas konsep"},
+{t:5,q:"Sebutkan tiga sumber kegagalan menurut Hogwood & Gunn.",a:"Bad execution, bad policy, dan bad luck. Gunanya: memaksa kita tidak otomatis menyalahkan pelaksana. Di food estate, kegagalannya campuran eksekusi yang kaku dan desain yang mengabaikan konteks ekologis dan sosial Merauke.",p:"Daftar &rarr; fungsi &rarr; contoh"},
+{t:7,q:"Beda dimensi programmatic dan political dalam evaluasi?",a:"Programmatic menilai efektivitas, efisiensi, dan resiliensi: apakah masalah tertangani dan biayanya masuk akal. Political menilai bagaimana kebijakan dan pembuatnya direpresentasikan di arena politik: legitimasi, simbol, opini, blame. Keduanya bisa tidak sinkron &mdash; kegagalan teknis bisa tidak berujung hukuman politik, dan sebaliknya.",p:"Dua definisi &rarr; kemungkinan tidak sinkron"},
+{t:12,q:"Bedakan diffusion dan transfer.",a:"Diffusion menanyakan pola: kapan dan di mana kebijakan diadopsi, dan apakah pilihan pemerintah lain memengaruhinya &mdash; biasanya kuantitatif. Transfer menanyakan proses: siapa membawa apa, dari mana, dengan adaptasi sebesar apa, dan apa hasilnya &mdash; biasanya studi kasus. TransJakarta bisa dibaca sebagai transfer pada fase awal, lalu difusi saat menyebar ke kota lain.",p:"Definisi &rarr; metod &rarr; contoh"},
+{t:1,q:"Apa empat lensa yang dipakai kuliah ini?",a:"Konteks, isi, proses, konsekuensi. Konteks: dalam kondisi apa. Isi: apa yang diatur, siapa untung dan siapa menanggung beban. Proses: bagaimana dibentuk dan dijalankan. Konsekuensi: apa yang terjadi sesudahnya, termasuk efek politik. Ditambah pertanyaan balik: bagaimana kebijakan membentuk politik berikutnya.",p:"Daftar &rarr; satu kalimat tiap butir"}
+];
+
+/* ============================================================
+   GLOSARIUM
+   ============================================================ */
+const GLOSS = [
+["Agenda setting","Proses isu mendapat perhatian &amp; prioritas pemerintah."],
+["Focusing event","Kejadian mendadak, langka, berbahaya yang menarik perhatian publik &amp; media."],
+["Punctuated equilibrium","Pola stabil lama lalu berubah cepat saat atensi meluas."],
+["Policy monopoly","Sekelompok aktor yang mendominasi pemahaman &amp; keputusan suatu isu."],
+["Non-decision making","Kekuasaan mencegah isu masuk agenda sama sekali."],
+["Comprehensive rationality","Model ideal: hitung semua alternatif dan konsekuensi."],
+["Bounded rationality","Keterbatasan informasi/waktu/kognisi &rarr; pilih yang cukup baik."],
+["Incrementalism","Perubahan kecil bertahap dari kebijakan yang ada."],
+["Mixed scanning","Gabungan tinjauan luas dan analisis mendalam."],
+["Theory of change","Model sebab-akibat: tujuan &rarr; aktivitas &rarr; output &rarr; outcome."],
+["Policy instrument","Alat intervensi pemerintah (regulasi, subsidi, pajak, layanan, informasi)."],
+["Implementation gap","Jarak ekspektasi pembuat kebijakan dan hasil sesungguhnya."],
+["Street-level bureaucrat","Pelaksana garda depan yang diskresinya membentuk kebijakan riil."],
+["Diskresi","Ruang keputusan yang tersisa bagi pelaksana karena aturan umum/ambigu."],
+["Administrative burden","Biaya belajar, kepatuhan, psikologis yang dialami warga."],
+["Learning cost","Waktu/usaha memahami program, kelayakan, syarat, akses."],
+["Compliance cost","Dokumen, formulir, biaya, dan tuntutan administratif."],
+["Psychological cost","Stigma, kehilangan otonomi, frustrasi, stres."],
+["Red tape","Aturan yang membebani tanpa menjalankan tujuan sah."],
+["Evaluasi ex post","Penilaian kebijakan setelah dijalankan."],
+["Blame game","Saling menyalahkan saat kebijakan dianggap gagal."],
+["Mobilization of bias","Institusi memihak: sebagian kelompok diatur masuk, sebagian keluar."],
+["Policy learning","Perubahan pemahaman/keyakinan terkait kebijakan."],
+["Policy change","Perubahan tujuan, instrumen, atau pengaturan kebijakan."],
+["Advocacy coalition","Aktor dari berbagai lembaga yang disatukan nilai &amp; keyakinan."],
+["Motivated reasoning","Memakai informasi untuk membenarkan keyakinan yang sudah ada."],
+["Political efficacy","Internal: kemampuan diri. External: pemerintah merespons."],
+["Political script","Pola pikir warga tentang apa yang diharapkan dari pemerintah."],
+["Spillover effect","Pelajaran satu program menyebar jadi pandangan umum."],
+["Political withdrawal","Penarikan diri dari politik karena sia-sia/takut/apatis institusi."],
+["Policy feedback","Kebijakan mengubah politik berikutnya."],
+["Transboundary crisis","Krisis lintas wilayah, sektor, yurisdiksi."],
+["Framing contest","Persaingan aktor membentuk persepsi publik."],
+["Evidence-based policy","Kebijakan mengikuti bukti ilmiah terbaik."],
+["Technical bias","Bukti dipakai melanggar praktik ilmiah terbaik."],
+["Issue bias","Bukti menggeser debat ke isu tertentu secara tidak transparan."],
+["Appropriate evidence","Bukti relevan secara sosial, berguna, dan berlaku konteks lokal."],
+["Boundary object","Objek yang dipakai bersama oleh ilmu dan kebijakan."],
+["Policy diffusion","Adopsi kebijakan dipengaruhi pilihan pemerintah lain."],
+["Policy transfer","Proses meniru/mengadopsi kebijakan antar-yurisdiksi."],
+["Policy circulation","Kebijakan berputar dalam jaringan transnasional."],
+["Policy mobilities","Kebijakan dirakit-bongkar-dirakit ulang saat berpindah."],
+["Lesson-drawing","Belajar dari pengalaman yurisdiksi lain (Rose)."],
+["Policy window","Momen masalah, solusi, dan politik bertemu (Kingdon)."]
+];
+
+/* ============================================================
+   APLIKASI
+   ============================================================ */
+const S = {
+  route:{type:"peta"},
+  theme: localStorage.getItem("kp_theme") || "light",
+  read: JSON.parse(localStorage.getItem("kp_read")||"[]"),
+  quizBest: JSON.parse(localStorage.getItem("kp_quiz")||"{}"),
+  fcIdx:0, fcFlipped:false,
+  qz:null, lisan:null
+};
+const save = () => {
+  localStorage.setItem("kp_read", JSON.stringify(S.read));
+  localStorage.setItem("kp_quiz", JSON.stringify(S.quizBest));
+  localStorage.setItem("kp_theme", S.theme);
+};
+const esc = s => String(s).replace(/&(?![a-zA-Z#]+;)/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const view = () => document.getElementById("view");
+const byTopic = (arr,t) => arr.filter(x => x.t === t);
+
+document.body.classList.toggle("dark", S.theme === "dark");
+document.getElementById("themeBtn").onclick = () => {
+  S.theme = S.theme === "dark" ? "light" : "dark";
+  document.body.classList.toggle("dark", S.theme === "dark");
+  save();
+};
+
+function go(r){ S.route = r; render(); }
+window.go = go;
+
+function renderNav(){
+  const rt = S.route;
+  const top = [
+    ["peta","Peta Besar"],
+    ["materi","Cara Cepat Hafal"],
+    ["glosarium","Glosarium"],
+  ];
+  document.getElementById("navTop").innerHTML = top.map(([k,l]) =>
+    `<button class="${rt.type===k?'active':''}" onclick="go({type:'${k}'})">${l}</button>`).join("");
+  document.getElementById("navTopics").innerHTML = TOPICS.map(t =>
+    `<button class="${rt.type==='topik'&&rt.id===t.id?'active':''}" onclick="go({type:'topik',id:${t.id}})">
+      <span class="num">${String(t.id).padStart(2,"0")}</span><span>${t.title}</span>
+      ${S.read.includes(t.id)?'<span class="dot"></span>':''}</button>`).join("");
+  const lat = [
+    ["kuis","Kuis ("+QUIZ.length+" soal)"],
+    ["flashcard","Flashcard"],
+    ["lisan","Simulasi Ujian Lisan"],
+  ];
+  document.getElementById("navLatihan").innerHTML = lat.map(([k,l]) =>
+    `<button class="${rt.type===k?'active':''}" onclick="go({type:'${k}'})">${l}</button>`).join("");
+  const pct = Math.round(S.read.length / TOPICS.length * 100);
+  document.getElementById("progBar").style.width = pct+"%";
+  document.getElementById("progTxt").textContent = pct+"%";
+  document.getElementById("stTopics").textContent = S.read.length+"/"+TOPICS.length;
+  const best = Object.values(S.quizBest);
+  document.getElementById("stQuiz").textContent = best.length ? Math.max(...best)+"%" : "–";
+}
+
+const CRUMBS = {peta:"Ikhtisar|Peta Besar",materi:"Ikhtisar|Cara Cepat Hafal",glosarium:"Ikhtisar|Glosarium",
+  kuis:"Latihan|Kuis",flashcard:"Latihan|Flashcard",lisan:"Latihan|Simulasi Ujian Lisan"};
+function setCrumb(){
+  let [a,b] = (CRUMBS[S.route.type]||"Topik|Detail").split("|");
+  if(S.route.type==="topik"){ b = TOPICS.find(t=>t.id===S.route.id).title; }
+  document.getElementById("crumb").innerHTML = a+" <b>"+b+"</b>";
+}
+
+function render(){
+  renderNav(); setCrumb();
+  const r = S.route;
+  if(r.type==="peta") vPeta();
+  else if(r.type==="topik") vTopik(r.id);
+  else if(r.type==="kuis") vKuis(false);
+  else if(r.type==="flashcard") vFlash();
+  else if(r.type==="lisan") vLisan();
+  else if(r.type==="materi") vMateri();
+  else if(r.type==="glosarium") vGlos();
+  view().scrollIntoView({block:"start"});
+  window.scrollTo(0,0);
+}
+
+/* ---------- PETA ---------- */
+function vPeta(){
+  const clusters = [
+    ["A","Dasar & proses","Sesi 1–4","Apa itu kebijakan, konteks, agenda setting, formulasi."],
+    ["B","Dari kebijakan ke warga","Sesi 5–7","Implementasi, beban administratif, evaluasi."],
+    ["C","Pembelajaran & pergerakan","Sesi 8–12","Policy learning, warga, krisis, bukti, difusi."],
+    ["D","Refleksi","Sesi 13","Posisi analis kebijakan dan politiknya."]
+  ];
+  view().innerHTML = `
+  <h2 class="page">Peta Besar Mata Kuliah</h2>
+  <p class="sub">Satu kalimat untuk seluruh kuliah: <b>kebijakan publik adalah proses politik</b> &mdash; bukan hanya keputusan pemerintah. Mulai dari sini, lalu buka topik satu per satu.</p>
+  <h4>Empat lensa yang berulang di setiap sesi</h4>
+  <div class="lenses">
+    <div class="lens"><b>Context</b><span>Dalam kondisi apa kebijakan berlangsung? Politik, ekonomi, institusi, sejarah.</span></div>
+    <div class="lens"><b>Content</b><span>Apa yang diatur? Siapa menerima manfaat, siapa menanggung beban?</span></div>
+    <div class="lens"><b>Process</b><span>Bagaimana ia dibentuk, diputuskan, dan dijalankan?</span></div>
+    <div class="lens"><b>Consequences</b><span>Apa yang terjadi sesudahnya &mdash; termasuk efek politik yang tak direncanakan?</span></div>
+  </div>
+  <div class="card kkey"><h4>Poin kunci</h4>
+    <p style="margin:0">Tambahkan pertanyaan balik khas kuliah ini: <b>bagaimana kebijakan membentuk politik berikutnya?</b> Politik membentuk kebijakan &rarr; kebijakan berjalan &rarr; kebijakan membentuk warga dan politik berikutnya.</p></div>
+  <h4>13 pertemuan dalam empat klaster</h4>
+  <div class="card">${clusters.map(([b,n,s,d])=>`<div class="cluster"><div class="badge">${b}</div><div><b>${n}</b> <span class="chip" style="margin-left:6px">${s}</span><div style="color:var(--muted);font-size:13px">${d}</div></div></div>`).join("")}</div>
+  <h4>Benang merah yang sering ditanyakan</h4>
+  <div class="card tight"><ul style="margin:0">
+    <li><b>Sesi 3 &rarr; 4:</b> definisi masalah menentukan opsi yang diformulasikan.</li>
+    <li><b>Sesi 5 &rarr; 6 &rarr; 9:</b> diskresi &rarr; beban warga &rarr; pelajaran politik warga.</li>
+    <li><b>Sesi 7 &rarr; 8:</b> evaluasi adalah masukan pembelajaran, tetapi tidak otomatis menjadi perubahan.</li>
+    <li><b>Sesi 10 &amp; 11:</b> krisis memperbesar kebutuhan dan risiko penggunaan bukti.</li>
+    <li><b>Sesi 12:</b> proses kebijakan diperluas ke antar-yurisdiksi.</li>
+    <li><b>Sesi 13:</b> menutup lingkaran &mdash; <i>policy shapes subsequent politics</i>.</li>
+  </ul></div>
+  <div class="card khafal"><h4>Alat ingat 1 menit</h4>
+    <p style="margin:0"><b>&ldquo;4 Lensa, 3 Klaster, 1 Pertanyaan Balik&rdquo;</b> &mdash; 4L: Konteks, Isi, Proses, Konsekuensi. Lalu pertanyaan balik: bagaimana kebijakan membentuk politik berikutnya?</p></div>`;
+}
+
+/* ---------- TOPIK ---------- */
+function vTopik(id){
+  const t = TOPICS.find(x=>x.id===id);
+  if(!t) return;
+  if(!S.read.includes(id)){ S.read.push(id); save(); renderNav(); }
+  const stars = "★".repeat(t.prio) + "☆".repeat(3-t.prio);
+  const idx = TOPICS.findIndex(x=>x.id===id);
+  const prev = TOPICS[idx-1], next = TOPICS[idx+1];
+  view().innerHTML = `
+  <h2 class="page">${t.id}. ${t.title}</h2>
+  <div class="chips">
+    <span class="chip solid">${t.sesi}</span>
+    <span class="chip warn">prioritas ${stars}</span>
+    ${t.src.map(s=>`<span class="chip">${s}</span>`).join("")}
+  </div>
+  <h4>Konsep inti</h4>
+  <ul>${t.core.map(c=>`<li>${c}</li>`).join("")}</ul>
+  <h4>Penjelasan: kenapa &amp; bagaimana</h4>
+  ${t.why}
+  <h4>Contoh kasus Indonesia</h4>
+  <div class="card tight"><p style="margin:0">${t.contoh}</p></div>
+  <h4>Kaitan dengan topik lain</h4>
+  <div class="card kink tight"><p style="margin:0">${t.kaitan}</p></div>
+  <h4>Kutipan penting</h4>
+  <div class="quote">&ldquo;${t.quote.t}&rdquo;<span class="src">&mdash; ${t.quote.s}</span></div>
+  <h4>Poin kunci</h4>
+  <div class="card kkey"><ul style="margin:0">${t.key.map(k=>`<li>${k}</li>`).join("")}</ul></div>
+  <h4>Uji dirimu</h4>
+  <div class="actions">
+    <button class="btn" onclick="startTopicQuiz(${t.id})">Kuis topik ini (${byTopic(QUIZ,t.id).length} soal)</button>
+    <button class="btn ghost" onclick="startFlash(${t.id})">Flashcard topik ini</button>
+    <button class="btn ghost" onclick="startLisan(${t.id})">Latihan lisan</button>
+  </div>
+  <div class="actions" style="margin-top:34px;border-top:1px solid var(--line);padding-top:16px">
+    ${prev?`<button class="btn ghost" onclick="go({type:'topik',id:${prev.id}})">&larr; ${prev.title}</button>`:""}
+    ${next?`<button class="btn ghost" style="margin-left:auto" onclick="go({type:'topik',id:${next.id}})">${next.title} &rarr;</button>`:""}
+  </div>`;
+}
+
+/* ---------- KUIS ---------- */
+function shuffled(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function startTopicQuiz(id){ S.qz = makeQuiz(byTopic(QUIZ,id)); go({type:"kuis"}); }
+window.startTopicQuiz = startTopicQuiz;
+
+function makeQuiz(items, count){
+  let pool = shuffled(items);
+  if(count) pool = pool.slice(0,count);
+  return {items:pool, i:0, answered:false, chosen:null, score:0, done:false, topicMode:true};
+}
+function vKuis(full){
+  if(!S.qz){
+    const total = QUIZ.length;
+    const best = Math.max(0, ...Object.values(S.quizBest));
+    view().innerHTML = `
+    <h2 class="page">Kuis</h2>
+    <p class="sub">${total} soal pilihan ganda dari 13 topik. Setiap jawaban diberi alasan &mdash; benar atau salah. Acak urutan setiap kali.</p>
+    <div class="card">
+      <h4>Mode</h4>
+      <div class="actions">
+        <button class="btn" onclick="startKuis(10)">Cepat &mdash; 10 soal</button>
+        <button class="btn" onclick="startKuis(20)">Sedang &mdash; 20 soal</button>
+        <button class="btn" onclick="startKuis(0)">Lengkap &mdash; ${total} soal</button>
+      </div>
+      ${best?`<p style="margin:14px 0 0;color:var(--muted);font-size:13px">Skor terbaikmu: <b>${best}%</b></p>`:""}
+    </div>`;
+    return;
+  }
+  const z = S.qz;
+  if(z.done){
+    const pct = Math.round(z.score/z.items.length*100);
+    const msg = pct>=85?"Siap ujian.":pct>=65?"Sudah kuat, rapikan yang salah.":"Ulangi topik yang salah sebelum tidur.";
+    view().innerHTML = `
+    <h2 class="page">Hasil Kuis</h2>
+    <p class="sub">${msg}</p>
+    <div class="card" style="text-align:center;padding:30px">
+      <div class="timer">${pct}%</div>
+      <p style="color:var(--muted);margin:6px 0 0">${z.score} benar dari ${z.items.length} soal</p>
+    </div>
+    <div class="card">
+      <h4>Soal yang salah &mdash; baca alasannya</h4>
+      ${z.items.filter(x=>x.wrong).length===0?'<p style="margin:0;color:var(--muted)">Tidak ada. Semua benar.</p>':
+        z.items.filter(x=>x.wrong).map(x=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)">
+          <b style="font-size:13.5px">${x.q}</b>
+          <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted)">Jawaban benar: <b style="color:var(--ink)">${x.o[x.a]}</b></p>
+          <p style="margin:4px 0 0;font-size:12.5px">${x.why}</p>
+        </div>`).join("")}
+    </div>
+    <div class="actions">
+      <button class="btn" onclick="S.qz=null;go({type:'kuis'})">Mode lain</button>
+      <button class="btn ghost" onclick="startKuis(${z.items.length})">Ulangi</button>
+    </div>`;
+    return;
+  }
+  const q = z.items[z.i];
+  const letters = ["A","B","C","D"];
+  const order = q._order || (q._order = shuffled([0,1,2,3]));
+  view().innerHTML = `
+  <div class="quizhead">
+    <div><h2 class="page" style="font-size:20px;margin-bottom:0">Soal ${z.i+1} / ${z.items.length}</h2>
+      <div class="qmeta">Topik ${q.t} &middot; skor ${z.score} benar</div></div>
+    <button class="btn ghost" onclick="S.qz=null;go({type:'kuis'})">Keluar</button>
+  </div>
+  <div class="qbar"><i style="width:${(z.i/z.items.length*100)}%"></i></div>
+  <p class="qtext">${q.q}</p>
+  <div class="opts">
+    ${order.map((oi,pos)=>`<button class="opt ${z.answered?(oi===q.a?'correct':(oi===z.chosen?'wrong':'dim locked')):'locked'} ${z.answered?'locked':''}" ${z.answered?'disabled':''} onclick="answer(${oi})">
+      <span class="k">${letters[pos]}</span><span>${q.o[oi]}</span></button>`).join("")}
+  </div>
+  ${z.answered?`<div class="explain ${z.chosen===q.a?'good':'bad'}">
+    <b>${z.chosen===q.a?'Benar':'Belum tepat'} &mdash; jawaban: ${letters[order.indexOf(q.a)]}</b>
+    ${q.why}</div>
+    <div class="actions"><button class="btn" onclick="nextQ()">${z.i+1<z.items.length?'Soal berikutnya':'Lihat hasil'} &rarr;</button></div>`:""}`;
+}
+function startKuis(n){ S.qz = makeQuiz(QUIZ, n); go({type:"kuis"}); }
+window.startKuis = startKuis;
+
+function answer(oi){
+  const z = S.qz; if(!z || z.answered) return;
+  const q = z.items[z.i];
+  z.chosen = oi; z.answered = true;
+  if(oi === q.a) z.score++;
+  else { q.wrong = true; }
+  render();
+}
+window.answer = answer;
+function nextQ(){
+  const z = S.qz; z.i++; z.answered=false; z.chosen=null;
+  if(z.i >= z.items.length){
+    z.done = true;
+    const pct = Math.round(z.score/z.items.length*100);
+    const key = "sesi"+Date.now();
+    S.quizBest[key] = pct;
+    save();
+  }
+  render();
+}
+window.nextQ = nextQ;
+
+/* ---------- FLASHCARD ---------- */
+function startFlash(topic){ S.fcDeck = topic? shuffled(byTopic(CARDS,topic)) : shuffled(CARDS); S.fcIdx=0; S.fcFlipped=false; go({type:"flashcard"}); }
+window.startFlash = startFlash;
+function vFlash(){
+  if(!S.fcDeck) S.fcDeck = shuffled(CARDS);
+  const deck = S.fcDeck;
+  const c = deck[S.fcIdx % deck.length];
+  view().innerHTML = `
+  <div class="quizhead">
+    <div><h2 class="page" style="font-size:20px;margin-bottom:0">Flashcard</h2>
+      <div class="qmeta">${S.fcIdx+1} / ${deck.length} &middot; klik kartu untuk membalik</div></div>
+    <button class="btn ghost" onclick="S.fcDeck=null;go({type:'flashcard'})">Ulangi dari awal</button>
+  </div>
+  <div class="qbar"><i style="width:${((S.fcIdx+1)/deck.length*100)}%"></i></div>
+  <div class="fcstage">
+    <div class="fcard ${S.fcFlipped?'flipped':''}" onclick="flipCard()">
+      <div class="fface front"><div class="lab">Topik ${c.t} &middot; istilah</div>
+        <div class="term">${c.f}</div><div class="hint">klik untuk melihat jawaban</div></div>
+      <div class="fface back"><div class="lab">Jawaban</div><div class="def">${c.b}</div></div>
+    </div>
+  </div>
+  <div class="fcctl">
+    <button class="btn ghost" onclick="fcMove(-1)">&larr; Sebelumnya</button>
+    <button class="btn" onclick="fcMove(1)">Berikutnya &rarr;</button>
+    <span class="spacer"></span>
+    <button class="btn ghost" onclick="go({type:'topik',id:${c.t}})">Buka topik ${c.t}</button>
+  </div>`;
+}
+function flipCard(){ S.fcFlipped = !S.fcFlipped; vFlash(); }
+window.flipCard = flipCard;
+function fcMove(d){ S.fcIdx = (S.fcIdx + d + S.fcDeck.length) % S.fcDeck.length; S.fcFlipped=false; vFlash(); }
+window.fcMove = fcMove;
+
+/* ---------- LISAN ---------- */
+function startLisan(topic){ S.lisan = {deck: topic? shuffled(byTopic(LISAN,topic)) : shuffled(LISAN), i:0, t:90, shown:false, running:false, timer:null}; go({type:"lisan"}); }
+window.startLisan = startLisan;
+function vLisan(){
+  if(!S.lisan){
+    view().innerHTML = `
+    <h2 class="page">Simulasi Ujian Lisan</h2>
+    <p class="sub">Pertanyaan dibacakan, kamu diberi 90 detik untuk menjawab dengan suara keras, baru jawaban model ditampilkan. Latih mengucapkan, bukan membaca.</p>
+    <div class="card">
+      <h4>Mulai</h4>
+      <div class="actions">
+        <button class="btn" onclick="startLisan(0)">Semua pertanyaan (${LISAN.length})</button>
+        ${TOPICS.filter(t=>byTopic(LISAN,t.id).length).map(t=>`<button class="btn ghost" onclick="startLisan(${t.id})">Topik ${t.id}</button>`).join("")}
+      </div>
+    </div>
+    <div class="card kkey"><h4>Struktur jawaban yang aman</h4>
+      <p style="margin:0"><b>Definisi singkat &rarr; tokoh/teori &rarr; kenapa penting &rarr; contoh Indonesia &rarr; simpulan/kaitan.</b> Untuk pertanyaan &ldquo;menurutmu&rdquo;: posisi jelas &rarr; alasan &rarr; syarat &rarr; contoh.</p></div>`;
+    return;
+  }
+  const L = S.lisan;
+  if(L.i >= L.deck.length){
+    clearInterval(L.timer);
+    view().innerHTML = `<h2 class="page">Selesai</h2><p class="sub">Kamu menyelesaikan ${L.deck.length} pertanyaan lisan.</p>
+      <div class="actions"><button class="btn" onclick="S.lisan=null;go({type:'lisan'})">Mulai lagi</button>
+      <button class="btn ghost" onclick="go({type:'kuis'})">Lanjut ke kuis</button></div>`;
+    return;
+  }
+  const q = L.deck[L.i];
+  view().innerHTML = `
+  <div class="quizhead">
+    <div><h2 class="page" style="font-size:20px;margin-bottom:0">Pertanyaan ${L.i+1} / ${L.deck.length}</h2>
+      <div class="qmeta">Topik ${q.t}</div></div>
+    <button class="btn ghost" onclick="clearInterval(S.lisan.timer);S.lisan=null;go({type:'lisan'})">Keluar</button>
+  </div>
+  <div class="qbar"><i style="width:${(L.i/L.deck.length*100)}%"></i></div>
+  <div class="card" style="padding:24px">
+    <div class="qtext" style="margin-bottom:20px">${q.q}</div>
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+      <div class="timer ${L.t<=15?'low':''}">00:${String(L.t).padStart(2,"0")}</div>
+      <button class="btn" onclick="toggleTimer()">${L.running?"Jeda":"Mulai timer (90 detik)"}</button>
+      <button class="btn ghost" onclick="showModel()">${L.shown?"Sembunyikan":"Tampilkan"} jawaban model</button>
+    </div>
+  </div>
+  ${L.shown?`<div class="card kkey"><h4>Jawaban model</h4><p>${q.a}</p>
+    <p style="margin:0;font-size:12px;color:var(--muted)"><b>Pola:</b> ${q.p}</p></div>`:""}
+  <div class="actions">
+    <button class="btn ghost" onclick="lisanMove(-1)" ${L.i===0?"disabled":""}>&larr; Sebelumnya</button>
+    <button class="btn" onclick="lisanMove(1)">${L.i+1<L.deck.length?"Pertanyaan berikutnya":"Selesai"} &rarr;</button>
+  </div>`;
+}
+function toggleTimer(){
+  const L = S.lisan;
+  if(L.running){ clearInterval(L.timer); L.running=false; }
+  else {
+    L.running = true;
+    L.timer = setInterval(()=>{
+      L.t = Math.max(0, L.t-1);
+      if(L.t===0){ clearInterval(L.timer); L.running=false; }
+      vLisan();
+    },1000);
+  }
+  vLisan();
+}
+window.toggleTimer = toggleTimer;
+function showModel(){ S.lisan.shown = !S.lisan.shown; vLisan(); }
+window.showModel = showModel;
+function lisanMove(d){
+  const L = S.lisan;
+  clearInterval(L.timer);
+  L.i = Math.max(0, Math.min(L.deck.length, L.i+d));
+  L.t = 90; L.running = false; L.shown = false;
+  vLisan();
+}
+window.lisanMove = lisanMove;
+
+/* ---------- MATERI (alat hafal) ---------- */
+function vMateri(){
+  const mnemo = [
+    ["1. Apa itu kebijakan","K-I-P-K","Konteks, Isi, Proses, Konsekuensi. Tambah: bukan hanya Decision."],
+    ["2. Konteks","It depends &mdash; 3E","Efek konteks: pemahaman analis, bukti, proses."],
+    ["3. Agenda setting","4-A + 3 Kuasa + WPR","Universe, systemic, institutional, decision. Kuasa: terlihat, menahan isu, membentuk pemahaman."],
+    ["4. Formulasi","T-T-T-T-I","Tujuan, Teori perubahan, Tools, Target, Implementasi."],
+    ["5. Implementasi","TD vs BU &rarr; DG","Top-Down vs Bottom-Up; Diskresi Garda depan. 3B: bad execution, bad policy, bad luck."],
+    ["6. Beban","L-K-P","Learning, Kepatuhan (compliance), Psikologis. Sifat: konsekuensial-distributif-dikonstruksi."],
+    ["7. Evaluasi","R-A + P-P","Rasionalis vs Argumentatif; Programmatic vs Political."],
+    ["8. Learning","Who-What-How-Effect","Plus level Mik-Mes-Mak (mikro, meso, makro)."],
+    ["9. Warga","A-S-D-S + EFIKASI","Otoritas, Suara, Diri sebagai warga, Spillover; internal vs external efficacy."],
+    ["10. Krisis","A-U-K","Ancaman, Urgensi, Ketidakpastian. Lalu Decision-Process-Politics."],
+    ["11. Bukti","TB vs IB","Technical Bias vs Issue Bias. &ldquo;Works to do WHAT?&rdquo;"],
+    ["12. Difusi","L-K-K-S","Learning, Kompetisi, Koersi, Sosialisasi. Tradisi D-T-C-M."],
+    ["13. Penutup","3 Perspektif","Analisis klasik &middot; proses kebijakan &middot; kritik sosial."]
+  ];
+  const analogi = [
+    ["Policy cycle","Peta Google Maps: membantu navigasi, tetapi jalan aslinya bisa macet atau ditutup."],
+    ["Agenda setting","Antrean klub malam: kuasa bukan hanya siapa menang di dalam, tapi siapa tak pernah sampai ke pintu."],
+    ["WPR","Membaca resep dokter mundur: dari obat yang diresepkan, tebak penyakit yang diasumsikan."],
+    ["Bounded rationality","Belanja pasar 10 menit: cari yang cukup baik untuk dimasak malam ini, bukan yang sempurna."],
+    ["Incrementalism","Naik anak tangga: aman dan bisa dikoreksi, tetapi tidak bisa kabur saat kebakaran."],
+    ["Implementasi","Orkestra tanpa partitur lengkap: konduktor punya niat, pemain lapangan mengimprovisasi."],
+    ["Beban administratif","Biaya masuk taman yang tidak diumumkan: antrean panjang, formulir tersembunyi, penjaga galak."],
+    ["Evaluasi","Wasit di liga yang juga berisi timnya: ukuran apa dipakai, siapa untung dari skor itu?"],
+    ["Learning vs change","Punya buku masak vs mengganti menu: belajar resep belum berarti restoran berganti menu."],
+    ["Citizen learning","Guru tanpa ruang kelas: setiap interaksi mengajari &ldquo;negara ini seperti apa&rdquo; dan &ldquo;aku siapa di matanya&rdquo;."],
+    ["Krisis","Ujian waktu ketat dengan soal yang belum diajarkan: semua keterampilan diuji sekaligus, plus emosi."],
+    ["Technical vs issue bias","Timbangan rusak vs timbangan akurat tetapi hanya mengukur satu hal yang menguntungkan satu pihak."],
+    ["Difusi","Virus ide: menular lewat belajar, kompetisi, koersi, atau norma."]
+  ];
+  view().innerHTML = `
+  <h2 class="page">Cara Cepat Hafal &amp; Paham</h2>
+  <p class="sub">Jembatan keledai, analogi, dan rencana belajar malam ini. Baca, tutup, ucapkan dari ingatan.</p>
+  <h4>Jembatan keledai per topik</h4>
+  <table><tr><th style="width:26%">Topik</th><th style="width:22%">Alat ingat</th><th>Arti</th></tr>
+  ${mnemo.map(([a,b,c])=>`<tr><td>${a}</td><td><b>${b}</b></td><td>${c}</td></tr>`).join("")}</table>
+  <h4>Analogi satu kalimat</h4>
+  <div class="card">${analogi.map(([a,b])=>`<p style="margin:0 0 8px"><b>${a}:</b> ${b}</p>`).join("")}</div>
+  <h4>Rencana belajar malam ini (aktif ~4 jam)</h4>
+  <table><tr><th style="width:30%">Blok</th><th style="width:16%">Durasi</th><th>Aktivitas</th></tr>
+  <tr><td>1. Peta</td><td>15 menit</td><td>Gambar peta dari ingatan di 1 lembar A4.</td></tr>
+  <tr><td>2. Topik prioritas</td><td>60 menit</td><td>Rangkuman tiap topik, lalu jelaskan keras 60 detik per topik.</td></tr>
+  <tr><td>Istirahat</td><td>10 menit</td><td>Jalan, minum air &mdash; bukan scroll HP.</td></tr>
+  <tr><td>3. Topik menengah</td><td>40 menit</td><td>Konsep inti + 1 contoh Indonesia per topik.</td></tr>
+  <tr><td>4. Kuis aktif</td><td>75 menit</td><td>Kuis 20 soal; baca alasan setiap soal salah.</td></tr>
+  <tr><td>5. Ulang yang salah</td><td>30 menit</td><td>Teknik Feynman pada soal yang gagal.</td></tr>
+  <tr><td>6. Flashcard</td><td>15 menit</td><td>Satu putaran kartu istilah.</td></tr>
+  <tr><td>7. Tidur</td><td>&mdash;</td><td>Minimal 6 jam: tidur adalah konsolidasi memori.</td></tr></table>
+  <div class="card kwarn"><h4>Aturan malam ini</h4>
+    <ul style="margin:0"><li>Jangan menambah bahan baru setelah blok 4.</li>
+    <li>Setiap kali merasa paham, uji dengan berbicara keras 60 detik.</li>
+    <li>HP mode pesawat: pomodoro 25/5.</li></ul></div>
+  <div class="card khafal"><h4>Teknik Feynman</h4>
+    <ol style="margin:0"><li>Pilih satu konsep.</li><li>Jelaskan dengan bahasa paling sederhana seolah ke siswa SMA.</li><li>Macet? Kembali baca bagian yang belum jelas.</li><li>Sederhanakan lagi &mdash; atau buat analogimu sendiri.</li></ol></div>`;
+}
+
+/* ---------- GLOSARIUM ---------- */
+function vGlos(){
+  view().innerHTML = `
+  <h2 class="page">Glosarium</h2>
+  <p class="sub">${GLOSS.length} istilah kunci. Gunakan pencarian di kanan atas untuk menyaring.</p>
+  <div class="card" id="glossList">${GLOSS.map(([a,b])=>`<div class="glossrow" style="display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)"><b style="flex:0 0 34%;font-size:13px">${a}</b><span style="font-size:13px;color:var(--muted)">${b}</span></div>`).join("")}</div>`;
+}
+
+/* ---------- SEARCH ---------- */
+const searchInput = document.getElementById("search");
+searchInput.addEventListener("input", () => {
+  const q = searchInput.value.trim().toLowerCase();
+  if(!q){ if(S.route.type === "glosarium") vGlos(); return; }
+  if(S.route.type === "glosarium"){
+    const rows = [...document.querySelectorAll("#glossList .glossrow")];
+    rows.forEach(r => { r.style.display = r.textContent.toLowerCase().includes(q) ? "flex" : "none"; });
+    return;
+  }
+  const hits = TOPICS.filter(t => (t.title+" "+t.core.join(" ")+" "+t.contoh+" "+t.key.join(" ")).toLowerCase().includes(q));
+  const m = document.getElementById("modal");
+  document.getElementById("modalBox").innerHTML = `
+    <h3>Hasil pencarian &ldquo;${esc(q)}&rdquo;</h3>
+    ${hits.length? hits.map(t=>`<p style="margin:0 0 8px"><a href="#" onclick="document.getElementById('modal').classList.remove('show');go({type:'topik',id:${t.id}});return false"><b>${t.id}. ${t.title}</b></a></p>`).join("") : '<p class="empty">Tidak ditemukan. Coba istilah lain.</p>'}
+    <div class="actions"><button class="btn ghost" onclick="document.getElementById('modal').classList.remove('show')">Tutup</button></div>`;
+  m.classList.add("show");
+});
+document.getElementById("modal").addEventListener("click", e => {
+  if(e.target.id === "modal") e.target.classList.remove("show");
+});
+
+/* ---------- INIT ---------- */
+render();
+</script>
+</body>
+</html>
